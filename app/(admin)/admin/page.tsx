@@ -46,8 +46,8 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-50">Dashboard</h1>
+        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
           Overview of your portfolio content
         </p>
       </div>
@@ -57,19 +57,19 @@ export default async function DashboardPage() {
           <Link
             key={href}
             href={href}
-            className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm hover:shadow-md transition-shadow"
+            className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm hover:shadow-md transition-shadow"
           >
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-gray-500">{label}</span>
-              <Icon size={16} className="text-gray-400" />
+              <span className="text-sm font-medium text-gray-500 dark:text-gray-400">{label}</span>
+              <Icon size={16} className="text-gray-400 dark:text-gray-500" />
             </div>
-            <p className="mt-3 text-3xl font-bold text-gray-900">{value}</p>
+            <p className="mt-3 text-3xl font-bold text-gray-900 dark:text-gray-50">{value}</p>
           </Link>
         ))}
       </div>
 
-      <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-        <h2 className="text-sm font-semibold text-gray-700">Quick actions</h2>
+      <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm">
+        <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Quick actions</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href="/admin/projects/new" className="btn-primary text-xs px-3 py-1.5">
             + New project

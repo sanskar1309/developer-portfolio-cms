@@ -32,10 +32,10 @@ function AddSkillForm() {
             await action(fd);
             setOpen(false);
           }}
-          className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm space-y-3"
+          className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 shadow-sm space-y-3"
         >
           {error && (
-            <p className="text-sm text-red-500">{error}</p>
+            <p className="text-sm text-red-500 dark:text-red-400">{error}</p>
           )}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <input
@@ -92,18 +92,18 @@ function SkillRow({ skill }: { skill: Skill }) {
   }
 
   return (
-    <tr className="hover:bg-gray-50 transition-colors">
-      <td className="px-5 py-3 font-medium text-gray-900">{skill.name}</td>
-      <td className="px-5 py-3 text-gray-500">{skill.category}</td>
+    <tr className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+      <td className="px-5 py-3 font-medium text-gray-900 dark:text-gray-100">{skill.name}</td>
+      <td className="px-5 py-3 text-gray-500 dark:text-gray-400">{skill.category}</td>
       <td className="px-5 py-3">
         <div className="flex items-center gap-0.5">
           {[1, 2, 3, 4, 5].map((n) => (
             <div
               key={n}
-              className={`h-2 w-4 rounded-sm ${n <= skill.level ? "bg-slate-700" : "bg-gray-200"}`}
+              className={`h-2 w-4 rounded-sm ${n <= skill.level ? "bg-slate-700 dark:bg-slate-300" : "bg-gray-200 dark:bg-gray-700"}`}
             />
           ))}
-          <span className="ml-2 text-xs text-gray-400">{skill.level}/5</span>
+          <span className="ml-2 text-xs text-gray-400 dark:text-gray-500">{skill.level}/5</span>
         </div>
       </td>
       <td className="px-5 py-3 text-right">
@@ -129,21 +129,21 @@ export function SkillsManager({ skills }: SkillsManagerProps) {
       <AddSkillForm />
 
       {skills.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-gray-300 py-16 text-center text-sm text-gray-400">
+        <div className="rounded-xl border border-dashed border-gray-300 dark:border-gray-700 py-16 text-center text-sm text-gray-400 dark:text-gray-500">
           No skills yet. Add your first one above.
         </div>
       ) : (
         Object.entries(grouped)
           .filter(([, items]) => items.length > 0)
           .map(([category, items]) => (
-            <div key={category} className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-              <div className="border-b border-gray-100 bg-gray-50 px-5 py-2">
-                <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+            <div key={category} className="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm">
+              <div className="border-b border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 px-5 py-2">
+                <span className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                   {category}
                 </span>
               </div>
               <table className="w-full text-sm">
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
                   {items.map((skill) => (
                     <SkillRow key={skill.id} skill={skill} />
                   ))}

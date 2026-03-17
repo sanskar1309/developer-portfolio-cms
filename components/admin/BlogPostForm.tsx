@@ -22,13 +22,13 @@ export function BlogPostForm({
   return (
     <form action={formAction} className="space-y-6">
       {error && (
-        <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-600">{error}</p>
+        <p className="rounded-md bg-red-50 dark:bg-red-900/20 px-4 py-3 text-sm text-red-600 dark:text-red-400">{error}</p>
       )}
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         {/* Title */}
         <div className="sm:col-span-2 space-y-1">
-          <label htmlFor="title" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="title" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
             Title <span className="text-red-500">*</span>
           </label>
           <input
@@ -43,7 +43,7 @@ export function BlogPostForm({
 
         {/* Excerpt */}
         <div className="sm:col-span-2 space-y-1">
-          <label htmlFor="excerpt" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="excerpt" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
             Excerpt
           </label>
           <textarea
@@ -58,7 +58,7 @@ export function BlogPostForm({
 
         {/* Tags */}
         <div className="space-y-1">
-          <label htmlFor="tags" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="tags" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
             Tags
           </label>
           <input
@@ -68,17 +68,17 @@ export function BlogPostForm({
             className="input-field"
             placeholder="Next.js, TypeScript, CMS"
           />
-          <p className="text-xs text-gray-400">Comma-separated</p>
+          <p className="text-xs text-gray-400 dark:text-gray-500">Comma-separated</p>
         </div>
 
         {/* Published */}
         <div className="flex items-end pb-1">
-          <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
+          <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
             <input
               type="checkbox"
               name="published"
               defaultChecked={defaultValues?.published}
-              className="h-4 w-4 rounded border-gray-300 accent-slate-800"
+              className="h-4 w-4 rounded border-gray-300 dark:border-gray-600 accent-slate-800 dark:accent-slate-300"
             />
             Published
           </label>
@@ -95,9 +95,9 @@ export function BlogPostForm({
 
         {/* Content */}
         <div className="sm:col-span-2 space-y-1">
-          <label htmlFor="content" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="content" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
             Content <span className="text-red-500">*</span>{" "}
-            <span className="text-xs text-gray-400">(Markdown)</span>
+            <span className="text-xs text-gray-400 dark:text-gray-500">(Markdown)</span>
           </label>
           <textarea
             id="content"

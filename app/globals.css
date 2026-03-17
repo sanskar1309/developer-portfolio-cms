@@ -1,4 +1,8 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Class-based dark mode — next-themes adds .dark to <html> */
+@custom-variant dark (&:is(.dark *));
 
 :root {
   --background: #ffffff;
@@ -12,11 +16,9 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
 }
 
 body {
@@ -25,23 +27,21 @@ body {
   font-family: var(--font-geist-sans, Arial, sans-serif);
 }
 
-/* ─── Admin utility classes ──────────────────────────────────────────────────
-   Using @layer to keep specificity predictable with Tailwind v4.
-*/
+/* ─── Admin utility classes ──────────────────────────────────────────────── */
 @layer components {
   .input-field {
-    @apply w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-slate-500 focus:ring-2 focus:ring-slate-200 transition-colors;
+    @apply w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-gray-100 outline-none placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:border-slate-500 dark:focus:border-slate-400 focus:ring-2 focus:ring-slate-200 dark:focus:ring-slate-700 transition-colors;
   }
 
   .btn-primary {
-    @apply rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50 transition-colors;
+    @apply rounded-md bg-slate-900 dark:bg-slate-100 px-4 py-2 text-sm font-medium text-white dark:text-slate-900 hover:bg-slate-700 dark:hover:bg-slate-300 disabled:opacity-50 transition-colors;
   }
 
   .btn-ghost {
-    @apply rounded-md px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors;
+    @apply rounded-md px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors;
   }
 
   .btn-danger {
-    @apply rounded-md px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors;
+    @apply rounded-md px-3 py-1.5 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors;
   }
 }

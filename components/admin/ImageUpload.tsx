@@ -46,7 +46,7 @@ export function ImageUpload({
 
   return (
     <div className="space-y-2">
-      <span className="block text-sm font-medium text-gray-700">{label}</span>
+      <span className="block text-sm font-medium text-gray-700 dark:text-gray-300">{label}</span>
 
       {/* Hidden input carries the URL in the form submission */}
       <input type="hidden" name={name} value={url} />
@@ -58,25 +58,25 @@ export function ImageUpload({
             alt="Preview"
             width={320}
             height={180}
-            className="rounded-md border border-gray-200 object-cover"
+            className="rounded-md border border-gray-200 dark:border-gray-700 object-cover"
           />
           <button
             type="button"
             onClick={() => setUrl("")}
-            className="absolute right-2 top-2 rounded-full bg-white p-1 shadow hover:bg-gray-100 transition-colors"
+            className="absolute right-2 top-2 rounded-full bg-white dark:bg-gray-800 p-1 shadow hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
           >
-            <X size={14} />
+            <X size={14} className="text-gray-700 dark:text-gray-300" />
           </button>
         </div>
       ) : (
-        <label className="flex cursor-pointer flex-col items-center gap-2 rounded-md border-2 border-dashed border-gray-300 px-6 py-8 text-sm text-gray-500 hover:border-slate-400 hover:text-gray-700 transition-colors">
+        <label className="flex cursor-pointer flex-col items-center gap-2 rounded-md border-2 border-dashed border-gray-300 dark:border-gray-700 px-6 py-8 text-sm text-gray-500 dark:text-gray-400 hover:border-slate-400 dark:hover:border-slate-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
           {uploading ? (
             <Loader2 size={20} className="animate-spin" />
           ) : (
             <Upload size={20} />
           )}
           <span>{uploading ? "Uploading…" : "Click to upload"}</span>
-          <span className="text-xs text-gray-400">JPEG, PNG, WebP — max 5 MB</span>
+          <span className="text-xs text-gray-400 dark:text-gray-500">JPEG, PNG, WebP — max 5 MB</span>
           <input
             ref={inputRef}
             type="file"
@@ -88,7 +88,7 @@ export function ImageUpload({
         </label>
       )}
 
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {error && <p className="text-sm text-red-500 dark:text-red-400">{error}</p>}
     </div>
   );
 }
