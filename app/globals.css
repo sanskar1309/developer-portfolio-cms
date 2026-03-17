@@ -22,5 +22,26 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans, Arial, sans-serif);
+}
+
+/* ─── Admin utility classes ──────────────────────────────────────────────────
+   Using @layer to keep specificity predictable with Tailwind v4.
+*/
+@layer components {
+  .input-field {
+    @apply w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-slate-500 focus:ring-2 focus:ring-slate-200 transition-colors;
+  }
+
+  .btn-primary {
+    @apply rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50 transition-colors;
+  }
+
+  .btn-ghost {
+    @apply rounded-md px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors;
+  }
+
+  .btn-danger {
+    @apply rounded-md px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors;
+  }
 }

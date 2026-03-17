@@ -7,7 +7,7 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    // Transaction-mode pooler URL — used by the app at runtime (via PgBouncer)
-    url: process.env["DATABASE_URL"],
+    // Direct connection required for migrations (not via PgBouncer)
+    url: process.env["DIRECT_URL"],
   },
 });

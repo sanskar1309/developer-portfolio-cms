@@ -1,12 +1,24 @@
 import type { Metadata } from "next";
+import { prisma } from "@/lib/prisma";
+import { ExperienceManager } from "@/components/admin/ExperienceManager";
 
-export const metadata: Metadata = { title: "Manage Experience", robots: { index: false, follow: false } };
+export const metadata: Metadata = {
+  title: "Experience",
+  robots: { index: false, follow: false },
+};
 
-export default function AdminExperiencePage() {
+export default async function AdminExperiencePage() {
+  const experiences = await prisma.experience.findMany({
+    orderBy: [{ order: "asc" }, { startDate: "desc" }],
+  });
+
   return (
-    <div className="p-8">
-      <h1 className="text-2xl font-bold">Experience</h1>
-      {/* TODO: experience timeline list */}
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-2xl font-bold text-gray-900">Experience</h1>
+        <p className="text-sm text-gray-500">{experiences.length} entries</p>
+      </div>
+      <ExperienceManager experiences={experiences} />
     </div>
   );
 }

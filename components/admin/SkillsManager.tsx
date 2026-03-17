@@ -1,0 +1,157 @@
+"use client";
+
+import { useActionState, useState } from "react";
+import { Plus, Trash2, Loader2 } from "lucide-react";
+import { createSkill, deleteSkill } from "@/actions/skills";
+import type { Skill } from "@/app/generated/prisma/client";
+
+const CATEGORIES = ["Frontend", "Backend", "DevOps", "Tools", "Other"];
+
+interface SkillsManagerProps {
+  skills: Skill[];
+}
+
+function AddSkillForm() {
+  const [error, action, isPending] = useActionState(createSkill, null);
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div>
+      {!open ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="btn-primary flex items-center gap-1.5"
+        >
+          <Plus size={14} />
+          Add skill
+        </button>
+      ) : (
+        <form
+          action={async (fd) => {
+            await action(fd);
+            setOpen(false);
+          }}
+          className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm space-y-3"
+        >
+          {error && (
+            <p className="text-sm text-red-500">{error}</p>
+          )}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <input
+              name="name"
+              required
+              placeholder="Skill name"
+              className="input-field"
+            />
+            <select name="category" className="input-field">
+              {CATEGORIES.map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+            <select name="level" className="input-field">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <option key={n} value={n}>Level {n}/5</option>
+              ))}
+            </select>
+            <input
+              name="order"
+              type="number"
+              min={0}
+              defaultValue={0}
+              placeholder="Order"
+              className="input-field"
+            />
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="submit"
+              disabled={isPending}
+              className="btn-primary flex items-center gap-1.5"
+            >
+              {isPending && <Loader2 size={12} className="animate-spin" />}
+              Save
+            </button>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="btn-ghost"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      )}
+    </div>
+  );
+}
+
+function SkillRow({ skill }: { skill: Skill }) {
+  async function handleDelete() {
+    await deleteSkill(skill.id);
+  }
+
+  return (
+    <tr className="hover:bg-gray-50 transition-colors">
+      <td className="px-5 py-3 font-medium text-gray-900">{skill.name}</td>
+      <td className="px-5 py-3 text-gray-500">{skill.category}</td>
+      <td className="px-5 py-3">
+        <div className="flex items-center gap-0.5">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <div
+              key={n}
+              className={`h-2 w-4 rounded-sm ${n <= skill.level ? "bg-slate-700" : "bg-gray-200"}`}
+            />
+          ))}
+          <span className="ml-2 text-xs text-gray-400">{skill.level}/5</span>
+        </div>
+      </td>
+      <td className="px-5 py-3 text-right">
+        <form action={handleDelete}>
+          <button type="submit" className="btn-danger text-xs px-2.5 py-1.5 flex items-center gap-1">
+            <Trash2 size={12} />
+            Delete
+          </button>
+        </form>
+      </td>
+    </tr>
+  );
+}
+
+export function SkillsManager({ skills }: SkillsManagerProps) {
+  const grouped = CATEGORIES.reduce<Record<string, Skill[]>>((acc, cat) => {
+    acc[cat] = skills.filter((s) => s.category === cat);
+    return acc;
+  }, {});
+
+  return (
+    <div className="space-y-5">
+      <AddSkillForm />
+
+      {skills.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-gray-300 py-16 text-center text-sm text-gray-400">
+          No skills yet. Add your first one above.
+        </div>
+      ) : (
+        Object.entries(grouped)
+          .filter(([, items]) => items.length > 0)
+          .map(([category, items]) => (
+            <div key={category} className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+              <div className="border-b border-gray-100 bg-gray-50 px-5 py-2">
+                <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                  {category}
+                </span>
+              </div>
+              <table className="w-full text-sm">
+                <tbody className="divide-y divide-gray-100">
+                  {items.map((skill) => (
+                    <SkillRow key={skill.id} skill={skill} />
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))
+      )}
+    </div>
+  );
+}

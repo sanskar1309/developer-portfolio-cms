@@ -1,0 +1,150 @@
+"use client";
+
+import { useActionState, useState } from "react";
+import { Plus, Trash2, Loader2 } from "lucide-react";
+import { createExperience, deleteExperience } from "@/actions/experience";
+import type { Experience } from "@/app/generated/prisma/client";
+
+function AddExperienceForm() {
+  const [error, action, isPending] = useActionState(createExperience, null);
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div>
+      {!open ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="btn-primary flex items-center gap-1.5"
+        >
+          <Plus size={14} />
+          Add experience
+        </button>
+      ) : (
+        <form
+          action={async (fd) => {
+            await action(fd);
+            setOpen(false);
+          }}
+          className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm space-y-4"
+        >
+          {error && <p className="text-sm text-red-500">{error}</p>}
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="space-y-1">
+              <label className="block text-xs font-medium text-gray-600">Company *</label>
+              <input name="company" required className="input-field" placeholder="Acme Corp" />
+            </div>
+            <div className="space-y-1">
+              <label className="block text-xs font-medium text-gray-600">Role *</label>
+              <input name="role" required className="input-field" placeholder="Full Stack Engineer" />
+            </div>
+            <div className="space-y-1">
+              <label className="block text-xs font-medium text-gray-600">Location</label>
+              <input name="location" className="input-field" placeholder="Remote / Mumbai" />
+            </div>
+            <div className="space-y-1">
+              <label className="block text-xs font-medium text-gray-600">Order</label>
+              <input name="order" type="number" min={0} defaultValue={0} className="input-field" />
+            </div>
+            <div className="space-y-1">
+              <label className="block text-xs font-medium text-gray-600">Start date *</label>
+              <input name="startDate" type="date" required className="input-field" />
+            </div>
+            <div className="space-y-1">
+              <label className="block text-xs font-medium text-gray-600">
+                End date{" "}
+                <span className="text-gray-400">(leave blank if current)</span>
+              </label>
+              <input name="endDate" type="date" className="input-field" />
+            </div>
+            <div className="sm:col-span-2 space-y-1">
+              <label className="block text-xs font-medium text-gray-600">Description *</label>
+              <textarea
+                name="description"
+                required
+                rows={3}
+                className="input-field resize-none"
+                placeholder="What did you build / achieve?"
+              />
+            </div>
+          </div>
+
+          <div className="flex gap-2">
+            <button
+              type="submit"
+              disabled={isPending}
+              className="btn-primary flex items-center gap-1.5"
+            >
+              {isPending && <Loader2 size={12} className="animate-spin" />}
+              Save
+            </button>
+            <button type="button" onClick={() => setOpen(false)} className="btn-ghost">
+              Cancel
+            </button>
+          </div>
+        </form>
+      )}
+    </div>
+  );
+}
+
+function ExperienceRow({ exp }: { exp: Experience }) {
+  const start = new Date(exp.startDate).toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+  });
+  const end = exp.endDate
+    ? new Date(exp.endDate).toLocaleDateString("en-US", { month: "short", year: "numeric" })
+    : "Present";
+
+  async function handleDelete() {
+    await deleteExperience(exp.id);
+  }
+
+  return (
+    <div className="flex items-start justify-between gap-4 px-5 py-4">
+      <div className="min-w-0 space-y-0.5">
+        <p className="font-semibold text-gray-900">
+          {exp.role}{" "}
+          <span className="font-normal text-gray-500">at {exp.company}</span>
+        </p>
+        <p className="text-xs text-gray-400">
+          {start} – {end}
+          {exp.location && ` · ${exp.location}`}
+        </p>
+        <p className="mt-1 text-sm text-gray-600 line-clamp-2">{exp.description}</p>
+      </div>
+      <form action={handleDelete} className="shrink-0">
+        <button type="submit" className="btn-danger text-xs px-2.5 py-1.5 flex items-center gap-1">
+          <Trash2 size={12} />
+          Delete
+        </button>
+      </form>
+    </div>
+  );
+}
+
+interface ExperienceManagerProps {
+  experiences: Experience[];
+}
+
+export function ExperienceManager({ experiences }: ExperienceManagerProps) {
+  return (
+    <div className="space-y-5">
+      <AddExperienceForm />
+
+      {experiences.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-gray-300 py-16 text-center text-sm text-gray-400">
+          No experience yet. Add your first role above.
+        </div>
+      ) : (
+        <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm divide-y divide-gray-100">
+          {experiences.map((exp) => (
+            <ExperienceRow key={exp.id} exp={exp} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

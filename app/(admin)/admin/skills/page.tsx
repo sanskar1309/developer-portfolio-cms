@@ -1,12 +1,24 @@
 import type { Metadata } from "next";
+import { prisma } from "@/lib/prisma";
+import { SkillsManager } from "@/components/admin/SkillsManager";
 
-export const metadata: Metadata = { title: "Manage Skills", robots: { index: false, follow: false } };
+export const metadata: Metadata = {
+  title: "Skills",
+  robots: { index: false, follow: false },
+};
 
-export default function AdminSkillsPage() {
+export default async function AdminSkillsPage() {
+  const skills = await prisma.skill.findMany({
+    orderBy: [{ category: "asc" }, { order: "asc" }],
+  });
+
   return (
-    <div className="p-8">
-      <h1 className="text-2xl font-bold">Skills</h1>
-      {/* TODO: skills list with inline editing */}
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-2xl font-bold text-gray-900">Skills</h1>
+        <p className="text-sm text-gray-500">{skills.length} total</p>
+      </div>
+      <SkillsManager skills={skills} />
     </div>
   );
 }

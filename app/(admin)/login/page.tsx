@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LoginForm } from "@/components/admin/LoginForm";
 
 export const metadata: Metadata = {
   title: "Admin Login",
@@ -7,16 +8,13 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center px-6">
-      <div className="w-full max-w-sm space-y-6">
+    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-6">
+      <div className="w-full max-w-sm space-y-6 rounded-xl border border-gray-200 bg-white p-8 shadow-sm">
         <div className="text-center">
-          <h1 className="text-2xl font-bold">Admin Login</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Sign in to manage your portfolio
-          </p>
+          <h1 className="text-xl font-bold text-gray-900">Portfolio CMS</h1>
+          <p className="mt-1 text-sm text-gray-500">Sign in to manage your content</p>
         </div>
-        {/* TODO: <LoginForm /> */}
-        <p className="text-center text-sm text-muted-foreground">Login form coming soon.</p>
+        <LoginForm />
       </div>
     </div>
   );
