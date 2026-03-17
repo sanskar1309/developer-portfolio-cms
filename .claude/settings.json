@@ -6,7 +6,9 @@
       "Bash(source ~/.nvm/nvm.sh)",
       "Bash(nvm use:*)",
       "Bash(npx prisma:*)",
-      "Bash(npm run:*)"
+      "Bash(npm run:*)",
+      "Read(//Users/ranium/p-project/**)",
+      "Bash(cat postcss.config.*)"
     ],
     "additionalDirectories": [
       "/Users/ranium/p-project/developer-portfolio-cms/app",
