@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://sanskarmaharwade.dev"),
+  title: {
+    default: "Sanskar Maharwade | Full Stack Developer",
+    template: "%s | Sanskar Maharwade",
+  },
+  description:
+    "Sanskar Maharwade — Full Stack Developer building scalable web products with Next.js, TypeScript, and modern engineering practices.",
+  keywords: [
+    "Sanskar Maharwade",
+    "Full Stack Developer",
+    "Next.js Developer",
+    "TypeScript",
+    "Web Developer India",
+  ],
+  authors: [{ name: "Sanskar Maharwade", url: "https://sanskarmaharwade.dev" }],
+  creator: "Sanskar Maharwade",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://sanskarmaharwade.dev",
+    siteName: "Sanskar Maharwade",
+    title: "Sanskar Maharwade | Full Stack Developer",
+    description:
+      "Full Stack Developer building scalable web products with Next.js, TypeScript, and modern engineering practices.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sanskar Maharwade | Full Stack Developer",
+    description:
+      "Full Stack Developer building scalable web products with Next.js, TypeScript, and modern engineering practices.",
+    creator: "@sanskarmaharwade",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        {children}
+      </body>
+    </html>
+  );
+}

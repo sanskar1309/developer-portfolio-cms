@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm --version)",
+      "Bash(source ~/.nvm/nvm.sh)",
+      "Bash(nvm use:*)",
+      "Bash(npx prisma:*)",
+      "Bash(npm run:*)"
+    ],
+    "additionalDirectories": [
+      "/Users/ranium/p-project/developer-portfolio-cms/app",
+      "/Users/ranium/p-project/developer-portfolio-cms/app/api/auth",
+      "/Users/ranium/p-project/developer-portfolio-cms/app/(public)/projects"
+    ]
+  }
+}
