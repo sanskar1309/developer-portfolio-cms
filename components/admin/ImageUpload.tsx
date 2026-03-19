@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
+
 import { Upload, X, Loader2 } from "lucide-react";
 
 interface ImageUploadProps {
@@ -27,21 +27,25 @@ export function ImageUpload({
     setUploading(true);
     setError(null);
 
-    const formData = new FormData();
-    formData.append("file", file);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
 
-    const res = await fetch("/api/upload", { method: "POST", body: formData });
-    const json = await res.json();
+      const res = await fetch("/api/upload", { method: "POST", body: formData });
+      const json = await res.json();
 
-    if (!res.ok) {
-      setError(json.error ?? "Upload failed");
-    } else {
-      setUrl(json.url);
+      if (!res.ok) {
+        setError(json.error ?? "Upload failed");
+      } else {
+        setUrl(json.url);
+      }
+    } catch {
+      setError("Upload failed — check your network connection.");
+    } finally {
+      setUploading(false);
+      // reset file input so the same file can be re-selected if needed
+      if (inputRef.current) inputRef.current.value = "";
     }
-
-    setUploading(false);
-    // reset file input so the same file can be re-selected if needed
-    if (inputRef.current) inputRef.current.value = "";
   }
 
   return (
@@ -53,12 +57,12 @@ export function ImageUpload({
 
       {url ? (
         <div className="relative inline-block">
-          <Image
+          {/* Plain img — this is an admin preview, no optimization needed */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             src={url}
             alt="Preview"
-            width={320}
-            height={180}
-            className="rounded-md border border-gray-200 dark:border-gray-700 object-cover"
+            className="rounded-md border border-gray-200 dark:border-gray-700 object-cover w-80 h-45"
           />
           <button
             type="button"

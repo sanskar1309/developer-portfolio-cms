@@ -5,13 +5,10 @@ const nextConfig: NextConfig = {
     root: __dirname,
   },
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "*.supabase.co",
-        pathname: "/storage/v1/object/public/**",
-      },
-    ],
+    // Supabase Storage already serves assets from a global CDN.
+    // Skipping Next.js re-optimization avoids remotePatterns matching issues
+    // and prevents double-CDN latency.
+    unoptimized: true,
   },
 };
 

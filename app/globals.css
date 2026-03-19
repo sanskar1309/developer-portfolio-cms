@@ -4,18 +4,34 @@
 /* Class-based dark mode — next-themes adds .dark to <html> */
 @custom-variant dark (&:is(.dark *));
 
+/* ─── Design tokens ──────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafafa;
+  --foreground: #09090b;
+  --surface:    #ffffff;
+  --border:     #e4e4e7;
+  --muted:      #a1a1aa;
+  --accent:     #4f46e5;
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --surface:    #111113;
+  --border:     #27272a;
+  --muted:      #71717a;
+  --accent:     #818cf8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans:    var(--font-geist-sans);
+  --font-mono:    var(--font-geist-mono);
+  --font-display: var(--font-space-grotesk);
 }
 
+/* ─── Base ───────────────────────────────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 4rem;
@@ -27,18 +43,63 @@ body {
   font-family: var(--font-geist-sans, Arial, sans-serif);
 }
 
+/* Light mode — subtle indigo/violet radial gradient mesh on page background */
+html:not(.dark) body {
+  background-image:
+    radial-gradient(ellipse 85% 55% at 0% 0%, rgba(99, 102, 241, 0.09) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(139, 92, 246, 0.07) 0%, transparent 65%);
+}
+
+/* ─── Public utilities ───────────────────────────────────────────────────── */
+@layer utilities {
+  /* Gradient text — hero name (light: dark zinc, dark: light zinc) */
+  .gradient-text {
+    background: linear-gradient(135deg, #18181b 0%, #3f3f46 50%, #71717a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  :is(.dark *) .gradient-text,
+  .dark .gradient-text {
+    background: linear-gradient(135deg, #ffffff 0%, #d4d4d8 50%, #a1a1aa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Gradient text — accent (indigo → violet → cyan) */
+  .gradient-text-accent {
+    background: linear-gradient(90deg, #818cf8 0%, #a78bfa 50%, #67e8f9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Subtle indigo glow for interactive elements */
+  .glow-accent {
+    box-shadow: 0 0 24px rgba(99, 102, 241, 0.35);
+  }
+
+  /* Card glow on hover */
+  .glow-card {
+    box-shadow:
+      0 0 0 1px rgba(99, 102, 241, 0.25),
+      0 0 32px rgba(99, 102, 241, 0.08);
+  }
+}
+
 /* ─── Admin utility classes ──────────────────────────────────────────────── */
 @layer components {
   .input-field {
-    @apply w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-gray-100 outline-none placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:border-slate-500 dark:focus:border-slate-400 focus:ring-2 focus:ring-slate-200 dark:focus:ring-slate-700 transition-colors;
+    @apply w-full rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-sm text-zinc-900 dark:text-zinc-100 outline-none placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-indigo-500 dark:focus:border-indigo-400 focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-900/50 transition-colors;
   }
 
   .btn-primary {
-    @apply rounded-md bg-slate-900 dark:bg-slate-100 px-4 py-2 text-sm font-medium text-white dark:text-slate-900 hover:bg-slate-700 dark:hover:bg-slate-300 disabled:opacity-50 transition-colors;
+    @apply rounded-md bg-zinc-900 dark:bg-zinc-100 px-4 py-2 text-sm font-medium text-white dark:text-zinc-900 hover:bg-zinc-700 dark:hover:bg-zinc-300 disabled:opacity-50 transition-colors;
   }
 
   .btn-ghost {
-    @apply rounded-md px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors;
+    @apply rounded-md px-4 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors;
   }
 
   .btn-danger {

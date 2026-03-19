@@ -7,6 +7,8 @@ import { prisma } from "@/lib/prisma";
 import { siteConfig } from "@/lib/config";
 import { MarkdownContent } from "@/components/public/MarkdownContent";
 
+export const revalidate = 3600; // re-generate at most once per hour
+
 interface Props {
   params: Promise<{ slug: string }>;
 }
