@@ -6,6 +6,7 @@ import { siteConfig } from "@/lib/config";
 import { ProjectCard } from "@/components/public/ProjectCard";
 import { FadeIn } from "@/components/public/FadeIn";
 import { HeroContent, HeroItem } from "@/components/public/HeroContent";
+import { NeuralCanvas } from "@/components/public/NeuralCanvas";
 
 export const revalidate = 3600; // re-generate at most once per hour
 
@@ -92,6 +93,8 @@ export default async function HomePage() {
           HERO — full-height, gradient glows, animated entrance
       ══════════════════════════════════════════════════════════════════════════ */}
       <section id="hero" className="relative overflow-hidden">
+        {/* Neural network animation */}
+        <NeuralCanvas />
         {/* Ambient glow — more visible in both modes */}
         <div aria-hidden className="pointer-events-none absolute -top-40 -left-20 h-[700px] w-[700px] rounded-full bg-indigo-500/10 dark:bg-indigo-500/8 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute top-1/3 -right-32 h-[500px] w-[500px] rounded-full bg-violet-500/8 dark:bg-violet-500/5 blur-3xl" />
@@ -106,7 +109,7 @@ export default async function HomePage() {
             </HeroItem>
 
             <HeroItem>
-              <h1 className="font-display mt-5 text-6xl font-bold tracking-tight sm:text-8xl">
+              <h1 className="font-display mt-5 text-4xl font-bold tracking-tight sm:text-6xl lg:text-8xl">
                 <span className="bg-gradient-to-br from-zinc-950 via-zinc-700 to-zinc-500 dark:from-white dark:via-zinc-200 dark:to-zinc-400 bg-clip-text text-transparent">
                   Sanskar
                 </span>
@@ -128,7 +131,7 @@ export default async function HomePage() {
             </HeroItem>
 
             <HeroItem>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
                   href="#projects"
                   className="group inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 hover:bg-indigo-500 hover:shadow-indigo-500/35 transition-all duration-200"

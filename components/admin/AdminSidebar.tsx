@@ -19,7 +19,11 @@ const navItems = [
   { href: "/admin/experience", label: "Experience", icon: Briefcase },
 ];
 
-export function AdminSidebar() {
+interface AdminSidebarProps {
+  onClose?: () => void;
+}
+
+export function AdminSidebar({ onClose }: AdminSidebarProps) {
   const pathname = usePathname();
 
   function isActive(href: string, exact?: boolean) {
@@ -39,6 +43,7 @@ export function AdminSidebar() {
           <Link
             key={href}
             href={href}
+            onClick={onClose}
             className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
               isActive(href, exact)
                 ? "bg-slate-700 text-white"
@@ -56,6 +61,7 @@ export function AdminSidebar() {
         <Link
           href="/"
           target="_blank"
+          onClick={onClose}
           className="flex items-center gap-2 text-xs text-slate-500 hover:text-slate-300 transition-colors"
         >
           <ExternalLink size={12} />

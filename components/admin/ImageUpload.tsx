@@ -62,7 +62,7 @@ export function ImageUpload({
           <img
             src={url}
             alt="Preview"
-            className="rounded-md border border-gray-200 dark:border-gray-700 object-cover w-80 h-45"
+            className="rounded-md border border-gray-200 dark:border-gray-700 object-cover w-full max-w-xs aspect-video"
           />
           <button
             type="button"

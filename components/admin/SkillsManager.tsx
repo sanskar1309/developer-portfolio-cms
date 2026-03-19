@@ -37,7 +37,7 @@ function AddSkillForm() {
           {error && (
             <p className="text-sm text-red-500 dark:text-red-400">{error}</p>
           )}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <input
               name="name"
               required
@@ -136,7 +136,7 @@ export function SkillsManager({ skills }: SkillsManagerProps) {
         Object.entries(grouped)
           .filter(([, items]) => items.length > 0)
           .map(([category, items]) => (
-            <div key={category} className="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm">
+            <div key={category} className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm">
               <div className="border-b border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 px-5 py-2">
                 <span className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                   {category}

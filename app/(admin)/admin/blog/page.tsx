@@ -35,24 +35,26 @@ export default async function AdminBlogPage() {
           </Link>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm">
+        <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm">
           <table className="w-full text-sm">
             <thead className="border-b border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 text-left text-xs font-semibold uppercase text-gray-500 dark:text-gray-400">
               <tr>
-                <th className="px-5 py-3">Title</th>
-                <th className="px-5 py-3 hidden sm:table-cell">Tags</th>
-                <th className="px-5 py-3">Status</th>
-                <th className="px-5 py-3 text-right">Actions</th>
+                <th className="px-3 py-3 sm:px-5">Title</th>
+                <th className="px-3 py-3 sm:px-5 hidden sm:table-cell">Tags</th>
+                <th className="px-3 py-3 sm:px-5">Status</th>
+                <th className="px-3 py-3 sm:px-5 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
               {posts.map((post) => (
                 <tr key={post.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
-                  <td className="px-5 py-3 font-medium text-gray-900 dark:text-gray-100">{post.title}</td>
-                  <td className="px-5 py-3 hidden sm:table-cell text-gray-500 dark:text-gray-400">
+                  <td className="px-3 py-3 sm:px-5 font-medium text-gray-900 dark:text-gray-100">
+                    <span className="block max-w-45 truncate sm:max-w-none">{post.title}</span>
+                  </td>
+                  <td className="px-3 py-3 sm:px-5 hidden sm:table-cell text-gray-500 dark:text-gray-400">
                     {post.tags.slice(0, 3).join(", ") || "—"}
                   </td>
-                  <td className="px-5 py-3">
+                  <td className="px-3 py-3 sm:px-5">
                     <span
                       className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${
                         post.published
@@ -63,7 +65,7 @@ export default async function AdminBlogPage() {
                       {post.published ? "Published" : "Draft"}
                     </span>
                   </td>
-                  <td className="px-5 py-3 text-right">
+                  <td className="px-3 py-3 sm:px-5 text-right">
                     <div className="flex items-center justify-end gap-1">
                       <Link
                         href={`/admin/blog/${post.id}/edit`}
