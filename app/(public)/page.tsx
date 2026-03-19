@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Github, Linkedin, Mail, ArrowRight, ExternalLink } from "lucide-react";
+import Image from "next/image";
+import {
+  GithubIcon, LinkedinIcon, Mail, ArrowRight, ExternalLink,
+  TwitterIcon, YoutubeIcon, Globe,
+} from "lucide-react";
+import { unstable_noStore as noStore } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { siteConfig } from "@/lib/config";
 import { ProjectCard } from "@/components/public/ProjectCard";
@@ -8,7 +13,7 @@ import { FadeIn } from "@/components/public/FadeIn";
 import { HeroContent, HeroItem } from "@/components/public/HeroContent";
 import { NeuralCanvas } from "@/components/public/NeuralCanvas";
 
-export const revalidate = 3600; // re-generate at most once per hour
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Sanskar Maharwade | Full Stack Developer",
@@ -68,7 +73,8 @@ function ExperienceEntry({
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default async function HomePage() {
-  const [projects, skills, experiences] = await Promise.all([
+  noStore();
+  const [projects, skills, experiences, admin] = await Promise.all([
     prisma.project.findMany({
       where: { published: true },
       orderBy: [{ featured: "desc" }, { order: "asc" }, { createdAt: "desc" }],
@@ -79,7 +85,32 @@ export default async function HomePage() {
     prisma.experience.findMany({
       orderBy: [{ order: "asc" }, { startDate: "desc" }],
     }),
+    prisma.admin.findFirst({
+      select: {
+        profileImageUrl: true,
+        name: true, headline: true, bio: true, contactEmail: true,
+        github: true, linkedin: true, twitter: true,
+        website: true, youtube: true, devto: true, bluesky: true,
+      },
+    }),
   ]);
+
+  // ── Resolved profile values (DB → siteConfig fallback) ──────────────────────
+  const name        = admin?.name         ?? siteConfig.name;
+  const headline    = admin?.headline     ?? "Full Stack Developer";
+  const bio         = admin?.bio          ?? null;
+  const email       = admin?.contactEmail ?? siteConfig.email;
+  const github      = admin?.github       ?? siteConfig.github;
+  const linkedin    = admin?.linkedin     ?? siteConfig.linkedin;
+  const twitter     = admin?.twitter      ?? null;
+  const website     = admin?.website      ?? null;
+  const youtube     = admin?.youtube      ?? null;
+  const devto       = admin?.devto        ?? null;
+  const bluesky     = admin?.bluesky      ?? null;
+
+  // Split name into up to two visual lines (first word / rest)
+  const [nameLine1, ...rest] = name.split(" ");
+  const nameLine2 = rest.join(" ");
 
   const skillsByCategory = skills.reduce<Record<string, typeof skills>>((acc, skill) => {
     (acc[skill.category] ??= []).push(skill);
@@ -100,33 +131,56 @@ export default async function HomePage() {
         <div aria-hidden className="pointer-events-none absolute top-1/3 -right-32 h-[500px] w-[500px] rounded-full bg-violet-500/8 dark:bg-violet-500/5 blur-3xl" />
 
         <Container className="relative flex min-h-[calc(100vh-3.5rem)] flex-col justify-center py-24">
+          <div className="flex flex-col items-center gap-10 lg:flex-row-reverse lg:items-center lg:justify-between">
+          {/* Profile image */}
+          {admin?.profileImageUrl && (
+            <div className="shrink-0">
+              <div className="relative h-44 w-44 overflow-hidden rounded-full ring-4 ring-indigo-500/20 sm:h-56 sm:w-56 lg:h-80 lg:w-80">
+                <Image
+                  src={admin.profileImageUrl}
+                  alt="Profile picture"
+                  fill
+                  className="object-cover"
+                  priority
+                />
+              </div>
+            </div>
+          )}
           <HeroContent>
             <HeroItem>
               <span className="inline-flex items-center gap-2 rounded-full border border-indigo-500/25 bg-indigo-500/8 px-3 py-1 text-xs font-medium text-indigo-600 dark:border-indigo-500/20 dark:bg-indigo-500/10 dark:text-indigo-400">
                 <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 animate-pulse" />
-                Full Stack Developer
+                {headline}
               </span>
             </HeroItem>
 
             <HeroItem>
               <h1 className="font-display mt-5 text-4xl font-bold tracking-tight sm:text-6xl lg:text-8xl">
                 <span className="bg-gradient-to-br from-zinc-950 via-zinc-700 to-zinc-500 dark:from-white dark:via-zinc-200 dark:to-zinc-400 bg-clip-text text-transparent">
-                  Sanskar
+                  {nameLine1}
                 </span>
-                <br />
-                <span className="bg-gradient-to-br from-zinc-950 via-zinc-700 to-zinc-500 dark:from-white dark:via-zinc-200 dark:to-zinc-400 bg-clip-text text-transparent">
-                  Maharwade
-                </span>
+                {nameLine2 && (
+                  <>
+                    <br />
+                    <span className="bg-gradient-to-br from-zinc-950 via-zinc-700 to-zinc-500 dark:from-white dark:via-zinc-200 dark:to-zinc-400 bg-clip-text text-transparent">
+                      {nameLine2}
+                    </span>
+                  </>
+                )}
               </h1>
             </HeroItem>
 
             <HeroItem>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-500 dark:text-zinc-400">
-                I build scalable web products with{" "}
-                <strong className="font-semibold text-zinc-800 dark:text-zinc-200">Next.js</strong>,{" "}
-                <strong className="font-semibold text-zinc-800 dark:text-zinc-200">TypeScript</strong>,{" "}
-                and modern engineering practices — focused on clean architecture
-                and systems that are easy to reason about.
+                {bio ?? (
+                  <>
+                    I build scalable web products with{" "}
+                    <strong className="font-semibold text-zinc-800 dark:text-zinc-200">Next.js</strong>,{" "}
+                    <strong className="font-semibold text-zinc-800 dark:text-zinc-200">TypeScript</strong>,{" "}
+                    and modern engineering practices — focused on clean architecture
+                    and systems that are easy to reason about.
+                  </>
+                )}
               </p>
             </HeroItem>
 
@@ -149,28 +203,53 @@ export default async function HomePage() {
             </HeroItem>
 
             <HeroItem>
-              <div className="mt-8 flex items-center gap-6">
-                <Link
-                  href={siteConfig.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors"
-                >
-                  <Github size={15} />
-                  GitHub
-                </Link>
-                <Link
-                  href={siteConfig.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors"
-                >
-                  <Linkedin size={15} />
-                  LinkedIn
-                </Link>
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                {github && (
+                  <Link href={github} target="_blank" rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
+                    <GithubIcon size={15} />GitHub
+                  </Link>
+                )}
+                {linkedin && (
+                  <Link href={linkedin} target="_blank" rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
+                    <LinkedinIcon size={15} />LinkedIn
+                  </Link>
+                )}
+                {twitter && (
+                  <Link href={twitter} target="_blank" rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
+                    <TwitterIcon size={15} />X
+                  </Link>
+                )}
+                {bluesky && (
+                  <Link href={bluesky} target="_blank" rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
+                    <Globe size={15} />Bluesky
+                  </Link>
+                )}
+                {youtube && (
+                  <Link href={youtube} target="_blank" rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
+                    <YoutubeIcon size={15} />YouTube
+                  </Link>
+                )}
+                {devto && (
+                  <Link href={devto} target="_blank" rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
+                    <Globe size={15} />Dev.to
+                  </Link>
+                )}
+                {website && (
+                  <Link href={website} target="_blank" rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
+                    <Globe size={15} />Website
+                  </Link>
+                )}
               </div>
             </HeroItem>
           </HeroContent>
+          </div>
         </Container>
       </section>
 
@@ -192,7 +271,7 @@ export default async function HomePage() {
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {projects.map((project, i) => (
                 <FadeIn key={project.id} delay={i * 0.08}>
-                  <ProjectCard project={project} />
+                  <ProjectCard project={project} priority={i === 0} />
                 </FadeIn>
               ))}
             </div>
@@ -306,33 +385,43 @@ export default async function HomePage() {
             </p>
 
             <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:flex-wrap">
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="inline-flex items-center gap-2.5 rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 hover:bg-indigo-500 transition-colors"
-              >
-                <Mail size={15} />
-                {siteConfig.email}
-              </a>
-              <Link
-                href={siteConfig.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-6 py-3 text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-zinc-600 transition-colors"
-              >
-                <Github size={15} />
-                GitHub
-                <ExternalLink size={11} className="text-zinc-400" />
-              </Link>
-              <Link
-                href={siteConfig.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-6 py-3 text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-zinc-600 transition-colors"
-              >
-                <Linkedin size={15} />
-                LinkedIn
-                <ExternalLink size={11} className="text-zinc-400" />
-              </Link>
+              {email && (
+                <a
+                  href={`mailto:${email}`}
+                  className="inline-flex items-center gap-2.5 rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 hover:bg-indigo-500 transition-colors"
+                >
+                  <Mail size={15} />
+                  {email}
+                </a>
+              )}
+              {github && (
+                <Link href={github} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-6 py-3 text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-zinc-600 transition-colors"
+                >
+                  <GithubIcon size={15} />GitHub<ExternalLink size={11} className="text-zinc-400" />
+                </Link>
+              )}
+              {linkedin && (
+                <Link href={linkedin} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-6 py-3 text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-zinc-600 transition-colors"
+                >
+                  <LinkedinIcon size={15} />LinkedIn<ExternalLink size={11} className="text-zinc-400" />
+                </Link>
+              )}
+              {twitter && (
+                <Link href={twitter} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-6 py-3 text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-zinc-600 transition-colors"
+                >
+                  <TwitterIcon size={15} />X<ExternalLink size={11} className="text-zinc-400" />
+                </Link>
+              )}
+              {website && (
+                <Link href={website} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-6 py-3 text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-zinc-600 transition-colors"
+                >
+                  <Globe size={15} />Website<ExternalLink size={11} className="text-zinc-400" />
+                </Link>
+              )}
             </div>
           </Container>
         </FadeIn>

@@ -73,9 +73,9 @@ export function NeuralCanvas() {
           const dy = nodes[i].y - nodes[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < MAX_DIST) {
-            const alpha = (1 - dist / MAX_DIST) * (dark ? 0.18 : 0.12);
+            const alpha = (1 - dist / MAX_DIST) * (dark ? 0.45 : 0.3);
             ctx.strokeStyle = `rgba(${lineColor},${alpha})`;
-            ctx.lineWidth = 0.8;
+            ctx.lineWidth = 1.2;
             ctx.beginPath();
             ctx.moveTo(nodes[i].x, nodes[i].y);
             ctx.lineTo(nodes[j].x, nodes[j].y);
@@ -88,7 +88,7 @@ export function NeuralCanvas() {
       for (const n of nodes) {
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${nodeColor},${dark ? 0.45 : 0.3})`;
+        ctx.fillStyle = `rgba(${nodeColor},${dark ? 0.7 : 0.5})`;
         ctx.fill();
       }
 

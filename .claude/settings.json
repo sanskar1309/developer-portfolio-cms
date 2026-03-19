@@ -13,7 +13,8 @@
       "Bash(npx tsx:*)",
       "Bash(ls /Users/ranium/p-project/developer-portfolio-cms/.env*)",
       "Bash(kill 91544)",
-      "Bash(pkill -f \"next dev\")"
+      "Bash(pkill -f \"next dev\")",
+      "Bash(node -e \":*)"
     ],
     "additionalDirectories": [
       "/Users/ranium/p-project/developer-portfolio-cms/app",

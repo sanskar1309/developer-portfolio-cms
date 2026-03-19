@@ -10,10 +10,22 @@ datasource db {
 // ─── Admin ────────────────────────────────────────────────────────────────────
 
 model Admin {
-  id           String   @id @default(cuid())
-  email        String   @unique
-  passwordHash String
-  createdAt    DateTime @default(now())
+  id              String   @id @default(cuid())
+  email           String   @unique
+  passwordHash    String
+  profileImageUrl String?
+  name            String?
+  headline        String?  // e.g. "Full Stack Developer"
+  bio             String?  // hero paragraph
+  contactEmail    String?  // public contact email
+  github          String?
+  linkedin        String?
+  twitter         String?  // X / Twitter URL
+  website         String?
+  youtube         String?
+  devto           String?
+  bluesky         String?
+  createdAt       DateTime @default(now())
 }
 
 // ─── Projects ─────────────────────────────────────────────────────────────────

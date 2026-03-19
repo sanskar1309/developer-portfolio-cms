@@ -17,7 +17,7 @@ function formatDate(date: Date | null): string {
 
 export function BlogCard({ post }: BlogCardProps) {
   return (
-    <article className="group flex overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 shadow-sm hover:border-indigo-300/60 dark:hover:border-indigo-500/30 hover:shadow-[0_0_32px_rgba(99,102,241,0.08)] transition-all duration-300">
+    <article className="group flex overflow-hidden rounded-xl border border-white/60 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-md shadow-[0_4px_24px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.6)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.08)] hover:border-indigo-300/70 dark:hover:border-indigo-500/40 hover:shadow-[0_8px_32px_rgba(99,102,241,0.15),inset_0_1px_0_rgba(255,255,255,0.8)] dark:hover:shadow-[0_8px_32px_rgba(99,102,241,0.15),inset_0_1px_0_rgba(255,255,255,0.1)] transition-all duration-300">
       {/* Left — content */}
       <div className="flex flex-1 flex-col justify-between gap-3 p-5 sm:p-6">
         {/* Tags + date */}

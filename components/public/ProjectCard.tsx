@@ -5,17 +5,19 @@ import type { Project } from "@/app/generated/prisma/client";
 
 interface ProjectCardProps {
   project: Project;
+  priority?: boolean;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, priority = false }: ProjectCardProps) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:border-indigo-300/70 dark:hover:border-indigo-500/30 hover:shadow-[0_8px_28px_rgba(0,0,0,0.10),0_0_0_1px_rgba(99,102,241,0.12)] dark:hover:shadow-[0_0_32px_rgba(99,102,241,0.08)] transition-all duration-300">
+    <article className="group flex flex-col overflow-hidden rounded-xl border border-white/60 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-md shadow-[0_4px_24px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.6)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.08)] hover:border-indigo-300/70 dark:hover:border-indigo-500/40 hover:shadow-[0_8px_32px_rgba(99,102,241,0.15),inset_0_1px_0_rgba(255,255,255,0.8)] dark:hover:shadow-[0_8px_32px_rgba(99,102,241,0.15),inset_0_1px_0_rgba(255,255,255,0.1)] transition-all duration-300">
       {project.imageUrl && (
         <div className="relative aspect-video overflow-hidden bg-zinc-100 dark:bg-zinc-800">
           <Image
             src={project.imageUrl}
             alt={project.title}
             fill
+            priority={priority}
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
           {/* Subtle overlay on hover */}
@@ -46,7 +48,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           ))}
         </div>
 
-        <div className="flex items-center gap-3 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+        <div className="flex items-center gap-3 border-t border-black/5 dark:border-white/10 pt-3">
           {project.githubUrl && (
             <a
               href={project.githubUrl}

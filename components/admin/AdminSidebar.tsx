@@ -8,6 +8,7 @@ import {
   FileText,
   Wrench,
   Briefcase,
+  UserCircle,
   ExternalLink,
 } from "lucide-react";
 
@@ -17,6 +18,7 @@ const navItems = [
   { href: "/admin/blog", label: "Blog", icon: FileText },
   { href: "/admin/skills", label: "Skills", icon: Wrench },
   { href: "/admin/experience", label: "Experience", icon: Briefcase },
+  { href: "/admin/profile", label: "Profile", icon: UserCircle },
 ];
 
 interface AdminSidebarProps {
