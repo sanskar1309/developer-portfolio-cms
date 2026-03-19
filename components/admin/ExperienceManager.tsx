@@ -1,8 +1,8 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { Plus, Trash2, Loader2 } from "lucide-react";
-import { createExperience, deleteExperience } from "@/actions/experience";
+import { Plus, Trash2, Loader2, Pencil } from "lucide-react";
+import { createExperience, deleteExperience, updateExperience } from "@/actions/experience";
 import type { Experience } from "@/app/generated/prisma/client";
 
 function AddExperienceForm() {
@@ -89,7 +89,15 @@ function AddExperienceForm() {
   );
 }
 
+function toDateInputValue(date: Date) {
+  return new Date(date).toISOString().split("T")[0];
+}
+
 function ExperienceRow({ exp }: { exp: Experience }) {
+  const [editing, setEditing] = useState(false);
+  const boundUpdate = updateExperience.bind(null, exp.id);
+  const [error, editAction, isPending] = useActionState(boundUpdate, null);
+
   const start = new Date(exp.startDate).toLocaleDateString("en-US", {
     month: "short",
     year: "numeric",
@@ -100,6 +108,70 @@ function ExperienceRow({ exp }: { exp: Experience }) {
 
   async function handleDelete() {
     await deleteExperience(exp.id);
+  }
+
+  if (editing) {
+    return (
+      <form
+        action={async (fd) => {
+          await editAction(fd);
+          setEditing(false);
+        }}
+        className="px-5 py-4 space-y-4"
+      >
+        {error && <p className="text-sm text-red-500 dark:text-red-400">{error}</p>}
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="space-y-1">
+            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400">Company *</label>
+            <input name="company" required defaultValue={exp.company} className="input-field" />
+          </div>
+          <div className="space-y-1">
+            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400">Role *</label>
+            <input name="role" required defaultValue={exp.role} className="input-field" />
+          </div>
+          <div className="space-y-1">
+            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400">Location</label>
+            <input name="location" defaultValue={exp.location ?? ""} className="input-field" />
+          </div>
+          <div className="space-y-1">
+            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400">Order</label>
+            <input name="order" type="number" min={0} defaultValue={exp.order} className="input-field" />
+          </div>
+          <div className="space-y-1">
+            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400">Start date *</label>
+            <input name="startDate" type="date" required defaultValue={toDateInputValue(exp.startDate)} className="input-field" />
+          </div>
+          <div className="space-y-1">
+            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400">
+              End date{" "}
+              <span className="text-gray-400 dark:text-gray-500">(leave blank if current)</span>
+            </label>
+            <input name="endDate" type="date" defaultValue={exp.endDate ? toDateInputValue(exp.endDate) : ""} className="input-field" />
+          </div>
+          <div className="sm:col-span-2 space-y-1">
+            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400">Description *</label>
+            <textarea
+              name="description"
+              required
+              rows={3}
+              defaultValue={exp.description}
+              className="input-field resize-none"
+            />
+          </div>
+        </div>
+
+        <div className="flex gap-2">
+          <button type="submit" disabled={isPending} className="btn-primary flex items-center gap-1.5">
+            {isPending && <Loader2 size={12} className="animate-spin" />}
+            Update
+          </button>
+          <button type="button" onClick={() => setEditing(false)} className="btn-ghost">
+            Cancel
+          </button>
+        </div>
+      </form>
+    );
   }
 
   return (
@@ -115,12 +187,22 @@ function ExperienceRow({ exp }: { exp: Experience }) {
         </p>
         <p className="mt-1 text-sm text-gray-600 dark:text-gray-400 line-clamp-2">{exp.description}</p>
       </div>
-      <form action={handleDelete} className="shrink-0">
-        <button type="submit" className="btn-danger text-xs px-2.5 py-1.5 flex items-center gap-1">
-          <Trash2 size={12} />
-          Delete
+      <div className="shrink-0 flex gap-2">
+        <button
+          type="button"
+          onClick={() => setEditing(true)}
+          className="btn-ghost text-xs px-2.5 py-1.5 flex items-center gap-1"
+        >
+          <Pencil size={12} />
+          Edit
         </button>
-      </form>
+        <form action={handleDelete}>
+          <button type="submit" className="btn-danger text-xs px-2.5 py-1.5 flex items-center gap-1">
+            <Trash2 size={12} />
+            Delete
+          </button>
+        </form>
+      </div>
     </div>
   );
 }
