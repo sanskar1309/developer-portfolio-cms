@@ -64,6 +64,7 @@ export async function createBlogPost(
 
   revalidatePath("/admin/blog");
   revalidatePath("/blog");
+  revalidatePath("/");
   redirect("/admin/blog");
 }
 
@@ -108,6 +109,7 @@ export async function updateBlogPost(
   revalidatePath("/admin/blog");
   revalidatePath("/blog");
   revalidatePath(`/blog/${slug}`);
+  revalidatePath("/");
   redirect("/admin/blog");
 }
 
@@ -116,4 +118,5 @@ export async function deleteBlogPost(id: string) {
   await prisma.blogPost.delete({ where: { id } });
   revalidatePath("/admin/blog");
   revalidatePath("/blog");
+  revalidatePath("/");
 }

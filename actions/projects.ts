@@ -64,7 +64,8 @@ export async function createProject(
   });
 
   revalidatePath("/admin/projects");
-  revalidatePath("/projects");
+  revalidatePath("/work");
+  revalidatePath("/");
   redirect("/admin/projects");
 }
 
@@ -102,8 +103,9 @@ export async function updateProject(
   });
 
   revalidatePath("/admin/projects");
-  revalidatePath("/projects");
-  revalidatePath(`/projects/${slug}`);
+  revalidatePath("/work");
+  revalidatePath(`/work/${slug}`);
+  revalidatePath("/");
   redirect("/admin/projects");
 }
 
@@ -111,5 +113,6 @@ export async function deleteProject(id: string) {
   await requireAuth();
   await prisma.project.delete({ where: { id } });
   revalidatePath("/admin/projects");
-  revalidatePath("/projects");
+  revalidatePath("/work");
+  revalidatePath("/");
 }

@@ -48,7 +48,7 @@ export async function createExperience(
   });
 
   revalidatePath("/admin/experience");
-  revalidatePath("/about");
+  revalidatePath("/");
   return null;
 }
 
@@ -82,7 +82,7 @@ export async function updateExperience(
   });
 
   revalidatePath("/admin/experience");
-  revalidatePath("/about");
+  revalidatePath("/");
   return null;
 }
 
@@ -90,5 +90,5 @@ export async function deleteExperience(id: string) {
   await requireAuth();
   await prisma.experience.delete({ where: { id } });
   revalidatePath("/admin/experience");
-  revalidatePath("/about");
+  revalidatePath("/");
 }

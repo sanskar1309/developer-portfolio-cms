@@ -5,15 +5,14 @@ import {
   GithubIcon, LinkedinIcon, Mail, ArrowRight, ExternalLink,
   TwitterIcon, YoutubeIcon, Globe, Download,
 } from "lucide-react";
-import { unstable_noStore as noStore } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { siteConfig } from "@/lib/config";
 import { ProjectCard } from "@/components/public/ProjectCard";
 import { FadeIn } from "@/components/public/FadeIn";
 import { HeroContent, HeroItem } from "@/components/public/HeroContent";
-import { NeuralCanvas } from "@/components/public/NeuralCanvas";
+import { NeuralCanvasClient } from "@/components/public/NeuralCanvasClient";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Sanskar Maharwade | Full Stack Developer",
@@ -73,7 +72,6 @@ function ExperienceEntry({
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default async function HomePage() {
-  noStore();
   const [projects, skills, experiences, admin, recentPosts] = await Promise.all([
     prisma.project.findMany({
       where: { published: true },
@@ -132,7 +130,7 @@ export default async function HomePage() {
       ══════════════════════════════════════════════════════════════════════════ */}
       <section id="hero" className="relative overflow-hidden -mt-20">
         {/* Neural network animation */}
-        <NeuralCanvas />
+        <NeuralCanvasClient />
         {/* Ambient glow — more visible in both modes */}
         <div aria-hidden className="pointer-events-none absolute -top-40 -left-20 h-[700px] w-[700px] rounded-full bg-indigo-500/10 dark:bg-indigo-500/8 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute top-1/3 -right-32 h-[500px] w-[500px] rounded-full bg-violet-500/8 dark:bg-violet-500/5 blur-3xl" />
@@ -375,6 +373,12 @@ export default async function HomePage() {
             <SectionLabel>Work</SectionLabel>
             <div className="flex items-end justify-between mb-12">
               <SectionHeading>Selected Projects</SectionHeading>
+              <Link
+                href="/work"
+                className="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
+              >
+                All work <ArrowRight size={13} />
+              </Link>
             </div>
           </FadeIn>
 
@@ -389,6 +393,15 @@ export default async function HomePage() {
               ))}
             </div>
           )}
+
+          <div className="mt-10 text-center sm:hidden">
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
+            >
+              All work <ArrowRight size={13} />
+            </Link>
+          </div>
         </Container>
       </div>
 
