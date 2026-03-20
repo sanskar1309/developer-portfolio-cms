@@ -3,6 +3,8 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { Loader2, CheckCircle } from "lucide-react";
 import { ImageUpload } from "@/components/admin/ImageUpload";
+import { ResumeUpload } from "@/components/admin/ResumeUpload";
+import { RichTextEditor } from "@/components/admin/RichTextEditor";
 import type { Admin } from "@/app/generated/prisma/client";
 
 type ProfileData = Pick<
@@ -19,6 +21,8 @@ type ProfileData = Pick<
   | "youtube"
   | "devto"
   | "bluesky"
+  | "resumeUrl"
+  | "aboutBio"
 >;
 
 interface ProfileFormProps {
@@ -32,6 +36,7 @@ function Field({
   defaultValue,
   placeholder,
   textarea,
+  rows,
   type = "text",
 }: {
   label: string;
@@ -39,6 +44,7 @@ function Field({
   defaultValue?: string | null;
   placeholder?: string;
   textarea?: boolean;
+  rows?: number;
   type?: string;
 }) {
   const cls = "input-field w-full";
@@ -51,7 +57,7 @@ function Field({
         <textarea
           id={name}
           name={name}
-          rows={4}
+          rows={rows ?? 4}
           defaultValue={defaultValue ?? ""}
           placeholder={placeholder}
           className={`${cls} resize-none`}
@@ -69,6 +75,7 @@ function Field({
     </div>
   );
 }
+
 
 export function ProfileForm({ action, defaults }: ProfileFormProps) {
   const [error, formAction, isPending] = useActionState(action, null);
@@ -110,6 +117,17 @@ export function ProfileForm({ action, defaults }: ProfileFormProps) {
         />
       </section>
 
+      {/* ── Resume ─────────────────────────────────────────────────── */}
+      <section className="space-y-4">
+        <h2 className="text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500">
+          Resume
+        </h2>
+        <ResumeUpload name="resumeUrl" defaultValue={defaults.resumeUrl ?? ""} />
+        <p className="text-xs text-gray-400 dark:text-gray-500">
+          Uploaded PDF will appear as a "Download Resume" button on the public hero section.
+        </p>
+      </section>
+
       {/* ── Identity ───────────────────────────────────────────────── */}
       <section className="space-y-4">
         <h2 className="text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500">
@@ -134,6 +152,12 @@ export function ProfileForm({ action, defaults }: ProfileFormProps) {
           placeholder="I build scalable web products with Next.js, TypeScript, and modern engineering practices…"
           textarea
         />
+        <div className="space-y-1">
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            About bio
+          </label>
+          <RichTextEditor name="aboutBio" defaultValue={defaults.aboutBio ?? ""} />
+        </div>
         <Field
           label="Contact email (public)"
           name="contactEmail"

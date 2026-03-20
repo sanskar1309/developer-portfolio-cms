@@ -25,6 +25,8 @@ model Admin {
   youtube         String?
   devto           String?
   bluesky         String?
+  resumeUrl       String?  // PDF resume — shown as download on public site
+  aboutBio        String?  // "Who I am" section on public about — supports double-newline paragraphs
   createdAt       DateTime @default(now())
 }
 

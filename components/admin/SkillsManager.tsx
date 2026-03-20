@@ -5,15 +5,21 @@ import { Plus, Trash2, Loader2 } from "lucide-react";
 import { createSkill, deleteSkill } from "@/actions/skills";
 import type { Skill } from "@/app/generated/prisma/client";
 
-const CATEGORIES = ["Frontend", "Backend", "DevOps", "Tools", "Other"];
+const DEFAULT_CATEGORIES = ["Frontend", "Backend", "UI & Styling", "State Management", "Tools & Architecture", "AI Tools", "DevOps", "Other"];
 
 interface SkillsManagerProps {
   skills: Skill[];
 }
 
-function AddSkillForm() {
+function AddSkillForm({ existingCategories }: { existingCategories: string[] }) {
   const [error, action, isPending] = useActionState(createSkill, null);
   const [open, setOpen] = useState(false);
+
+  // Merge existing DB categories with defaults, preserving order
+  const categories = [
+    ...existingCategories,
+    ...DEFAULT_CATEGORIES.filter((c) => !existingCategories.includes(c)),
+  ];
 
   return (
     <div>
@@ -45,7 +51,7 @@ function AddSkillForm() {
               className="input-field"
             />
             <select name="category" className="input-field">
-              {CATEGORIES.map((c) => (
+              {categories.map((c) => (
                 <option key={c} value={c}>{c}</option>
               ))}
             </select>
@@ -119,14 +125,17 @@ function SkillRow({ skill }: { skill: Skill }) {
 }
 
 export function SkillsManager({ skills }: SkillsManagerProps) {
-  const grouped = CATEGORIES.reduce<Record<string, Skill[]>>((acc, cat) => {
+  // Derive categories from actual data, preserving DB order
+  const existingCategories = [...new Set(skills.map((s) => s.category))];
+
+  const grouped = existingCategories.reduce<Record<string, Skill[]>>((acc, cat) => {
     acc[cat] = skills.filter((s) => s.category === cat);
     return acc;
   }, {});
 
   return (
     <div className="space-y-5">
-      <AddSkillForm />
+      <AddSkillForm existingCategories={existingCategories} />
 
       {skills.length === 0 ? (
         <div className="rounded-xl border border-dashed border-gray-300 dark:border-gray-700 py-16 text-center text-sm text-gray-400 dark:text-gray-500">

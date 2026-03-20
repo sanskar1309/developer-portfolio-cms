@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   GithubIcon, LinkedinIcon, Mail, ArrowRight, ExternalLink,
-  TwitterIcon, YoutubeIcon, Globe,
+  TwitterIcon, YoutubeIcon, Globe, Download,
 } from "lucide-react";
 import { unstable_noStore as noStore } from "next/cache";
 import { prisma } from "@/lib/prisma";
@@ -74,7 +74,7 @@ function ExperienceEntry({
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default async function HomePage() {
   noStore();
-  const [projects, skills, experiences, admin] = await Promise.all([
+  const [projects, skills, experiences, admin, recentPosts] = await Promise.all([
     prisma.project.findMany({
       where: { published: true },
       orderBy: [{ featured: "desc" }, { order: "asc" }, { createdAt: "desc" }],
@@ -91,7 +91,14 @@ export default async function HomePage() {
         name: true, headline: true, bio: true, contactEmail: true,
         github: true, linkedin: true, twitter: true,
         website: true, youtube: true, devto: true, bluesky: true,
+        resumeUrl: true, aboutBio: true,
       },
+    }),
+    prisma.blogPost.findMany({
+      where: { published: true },
+      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
+      take: 3,
+      select: { id: true, title: true, slug: true, excerpt: true, tags: true, publishedAt: true, coverImageUrl: true },
     }),
   ]);
 
@@ -123,14 +130,14 @@ export default async function HomePage() {
       {/* ═══════════════════════════════════════════════════════════════════════
           HERO — full-height, gradient glows, animated entrance
       ══════════════════════════════════════════════════════════════════════════ */}
-      <section id="hero" className="relative overflow-hidden">
+      <section id="hero" className="relative overflow-hidden -mt-20">
         {/* Neural network animation */}
         <NeuralCanvas />
         {/* Ambient glow — more visible in both modes */}
         <div aria-hidden className="pointer-events-none absolute -top-40 -left-20 h-[700px] w-[700px] rounded-full bg-indigo-500/10 dark:bg-indigo-500/8 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute top-1/3 -right-32 h-[500px] w-[500px] rounded-full bg-violet-500/8 dark:bg-violet-500/5 blur-3xl" />
 
-        <Container className="relative flex min-h-[calc(100vh-3.5rem)] flex-col justify-center py-24">
+        <Container className="relative flex min-h-screen flex-col justify-center py-16 pt-36">
           <div className="flex flex-col items-center gap-10 lg:flex-row-reverse lg:items-center lg:justify-between">
           {/* Profile image */}
           {admin?.profileImageUrl && (
@@ -187,7 +194,7 @@ export default async function HomePage() {
             <HeroItem>
               <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
-                  href="#projects"
+                  href="#about"
                   className="group inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 hover:bg-indigo-500 hover:shadow-indigo-500/35 transition-all duration-200"
                 >
                   View my work
@@ -199,6 +206,18 @@ export default async function HomePage() {
                 >
                   Read the blog
                 </Link>
+                {admin?.resumeUrl && (
+                  <a
+                    href={admin.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download
+                    className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white/60 dark:bg-transparent px-6 py-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:border-indigo-300 dark:hover:border-zinc-600 hover:bg-white dark:hover:bg-zinc-800/50 transition-all duration-200"
+                  >
+                    <Download size={14} />
+                    Resume
+                  </a>
+                )}
               </div>
             </HeroItem>
 
@@ -254,33 +273,7 @@ export default async function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════════
-          PROJECTS — elevated white panel (creates visual lift from hero)
-      ══════════════════════════════════════════════════════════════════════════ */}
-      <div id="projects" className="border-y border-zinc-200/80 dark:border-zinc-800/50 bg-white/80 dark:bg-zinc-950/60 backdrop-blur-sm">
-        <Container className="py-24">
-          <FadeIn>
-            <SectionLabel>Work</SectionLabel>
-            <div className="flex items-end justify-between mb-12">
-              <SectionHeading>Selected Projects</SectionHeading>
-            </div>
-          </FadeIn>
-
-          {projects.length === 0 ? (
-            <p className="text-zinc-400 dark:text-zinc-500">Projects coming soon.</p>
-          ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {projects.map((project, i) => (
-                <FadeIn key={project.id} delay={i * 0.08}>
-                  <ProjectCard project={project} priority={i === 0} />
-                </FadeIn>
-              ))}
-            </div>
-          )}
-        </Container>
-      </div>
-
-      {/* ═══════════════════════════════════════════════════════════════════════
-          ABOUT — tinted section background (creates rhythm break from projects)
+          ABOUT — tinted section background (creates rhythm break from hero)
       ══════════════════════════════════════════════════════════════════════════ */}
       <div id="about" className="bg-zinc-50/90 dark:bg-transparent">
         <Container className="py-24">
@@ -292,28 +285,38 @@ export default async function HomePage() {
           <div className="mt-10 grid grid-cols-1 gap-16 lg:grid-cols-2">
             {/* Left — bio + experience */}
             <div className="space-y-12">
-              <div className="space-y-4 text-base leading-relaxed text-zinc-500 dark:text-zinc-400">
-                <p>
-                  I'm a Full Stack Developer who thinks about software as a product
-                  problem first. My goal is always to understand{" "}
-                  <em>why</em> something is being built before deciding <em>how</em>.
-                </p>
-                <p>
-                  My primary stack is{" "}
-                  <strong className="font-semibold text-zinc-800 dark:text-zinc-200">
-                    Next.js + TypeScript + PostgreSQL
-                  </strong>
-                  . I've built everything from CMS-backed portfolio sites to internal
-                  tooling and REST APIs.
-                </p>
-                <p>
-                  I document what I learn on my{" "}
-                  <Link href="/blog" className="text-indigo-600 dark:text-indigo-400 underline underline-offset-2 hover:no-underline">
-                    blog
-                  </Link>{" "}
-                  — writing forces me to think clearly about what I actually understand.
-                </p>
-              </div>
+              {admin?.aboutBio ? (
+                <div
+                  className="prose prose-sm dark:prose-invert max-w-none text-zinc-500 dark:text-zinc-400 prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-strong:text-zinc-800 dark:prose-strong:text-zinc-200"
+                  dangerouslySetInnerHTML={{ __html: admin.aboutBio }}
+                />
+              ) : (
+                <div className="space-y-4 text-base leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  <p>
+                    I approach every project as a{" "}
+                    <strong className="font-semibold text-zinc-800 dark:text-zinc-200">
+                      product problem first
+                    </strong>
+                    . Before writing a line of code I want to understand who uses it,
+                    why it needs to exist, and what "done" actually looks like — that
+                    clarity tends to eliminate more complexity than any refactor ever will.
+                  </p>
+                  <p>
+                    I'm drawn to work that has real stakes: SaaS products with actual
+                    users, systems that need to scale, codebases that other developers
+                    will inherit. I like owning things end-to-end and I'm comfortable
+                    moving across the stack to get something shipped properly.
+                  </p>
+                  <p>
+                    Outside of work I write on my{" "}
+                    <Link href="/blog" className="text-indigo-600 dark:text-indigo-400 underline underline-offset-2 hover:no-underline">
+                      blog
+                    </Link>
+                    {" "}— mostly to pressure-test whether I actually understand what I
+                    think I understand.
+                  </p>
+                </div>
+              )}
 
               {experiences.length > 0 && (
                 <div>
@@ -362,6 +365,117 @@ export default async function HomePage() {
           </div>
         </Container>
       </div>
+
+      {/* ═══════════════════════════════════════════════════════════════════════
+          PROJECTS — elevated white panel
+      ══════════════════════════════════════════════════════════════════════════ */}
+      <div id="projects" className="border-y border-zinc-200/80 dark:border-zinc-800/50 bg-white/80 dark:bg-zinc-950/60 backdrop-blur-sm">
+        <Container className="py-24">
+          <FadeIn>
+            <SectionLabel>Work</SectionLabel>
+            <div className="flex items-end justify-between mb-12">
+              <SectionHeading>Selected Projects</SectionHeading>
+            </div>
+          </FadeIn>
+
+          {projects.length === 0 ? (
+            <p className="text-zinc-400 dark:text-zinc-500">Projects coming soon.</p>
+          ) : (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {projects.map((project, i) => (
+                <FadeIn key={project.id} delay={i * 0.08}>
+                  <ProjectCard project={project} priority={i === 0} />
+                </FadeIn>
+              ))}
+            </div>
+          )}
+        </Container>
+      </div>
+
+      {/* ═══════════════════════════════════════════════════════════════════════
+          BLOG — latest posts teaser
+      ══════════════════════════════════════════════════════════════════════════ */}
+      {recentPosts.length > 0 && (
+        <div id="blog" className="bg-zinc-50/90 dark:bg-transparent">
+          <Container className="py-24">
+            <FadeIn>
+              <SectionLabel>Writing</SectionLabel>
+              <div className="flex items-end justify-between mb-12">
+                <SectionHeading>From the blog</SectionHeading>
+                <Link
+                  href="/blog"
+                  className="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
+                >
+                  All posts <ArrowRight size={13} />
+                </Link>
+              </div>
+            </FadeIn>
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {recentPosts.map((post, i) => (
+                <FadeIn key={post.id} delay={i * 0.08}>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="group flex flex-col rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 overflow-hidden hover:border-indigo-300 dark:hover:border-zinc-700 transition-colors"
+                  >
+                    {post.coverImageUrl && (
+                      <div className="relative h-44 w-full overflow-hidden">
+                        <Image
+                          src={post.coverImageUrl}
+                          alt={post.title}
+                          fill
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                    )}
+                    <div className="flex flex-col flex-1 p-5">
+                      {post.tags.length > 0 && (
+                        <div className="mb-3 flex flex-wrap gap-1.5">
+                          {post.tags.slice(0, 3).map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-full bg-indigo-50 dark:bg-indigo-500/10 px-2 py-0.5 text-xs font-medium text-indigo-600 dark:text-indigo-400"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      <h3 className="font-semibold text-zinc-900 dark:text-zinc-100 leading-snug group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                        {post.title}
+                      </h3>
+                      {post.excerpt && (
+                        <p className="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400 line-clamp-3">
+                          {post.excerpt}
+                        </p>
+                      )}
+                      <div className="mt-auto pt-4 flex items-center justify-between">
+                        {post.publishedAt && (
+                          <time className="text-xs text-zinc-400 dark:text-zinc-500">
+                            {post.publishedAt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+                          </time>
+                        )}
+                        <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400 flex items-center gap-1 group-hover:gap-2 transition-all">
+                          Read <ArrowRight size={11} />
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                </FadeIn>
+              ))}
+            </div>
+
+            <div className="mt-10 text-center sm:hidden">
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
+              >
+                All posts <ArrowRight size={13} />
+              </Link>
+            </div>
+          </Container>
+        </div>
+      )}
 
       {/* ═══════════════════════════════════════════════════════════════════════
           CONTACT — soft tinted CTA (blends from About, avoids colour shock)

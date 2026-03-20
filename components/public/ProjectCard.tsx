@@ -26,7 +26,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
       )}
 
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <Link href={`/projects/${project.slug}`}>
+        <Link href={`/work/${project.slug}`}>
           <h3 className="font-display font-semibold text-zinc-900 group-hover:text-indigo-600 dark:text-zinc-50 dark:group-hover:text-indigo-400 transition-colors">
             {project.title}
           </h3>
@@ -73,7 +73,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
           )}
           {project.content && (
             <Link
-              href={`/projects/${project.slug}`}
+              href={`/work/${project.slug}`}
               className="ml-auto text-xs font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors"
             >
               Case study →

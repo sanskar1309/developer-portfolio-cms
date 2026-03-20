@@ -23,6 +23,8 @@ const PROFILE_SELECT = {
   youtube:         true,
   devto:           true,
   bluesky:         true,
+  resumeUrl:       true,
+  aboutBio:        true,
 } as const;
 
 export default async function ProfilePage() {

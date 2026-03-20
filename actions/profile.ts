@@ -36,6 +36,8 @@ export async function updateProfile(
       youtube:         str(formData, "youtube"),
       devto:           str(formData, "devto"),
       bluesky:         str(formData, "bluesky"),
+      resumeUrl:       str(formData, "resumeUrl"),
+      aboutBio:        str(formData, "aboutBio"),
     },
   });
 

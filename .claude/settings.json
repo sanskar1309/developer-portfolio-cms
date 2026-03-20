@@ -19,7 +19,8 @@
     "additionalDirectories": [
       "/Users/ranium/p-project/developer-portfolio-cms/app",
       "/Users/ranium/p-project/developer-portfolio-cms/app/api/auth",
-      "/Users/ranium/p-project/developer-portfolio-cms/app/(public)/projects"
+      "/Users/ranium/p-project/developer-portfolio-cms/app/(public)/projects",
+      "/Users/ranium/p-project/developer-portfolio-cms/app/(public)/work"
     ]
   }
 }
