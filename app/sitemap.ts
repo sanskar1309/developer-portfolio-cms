@@ -4,9 +4,9 @@ import { siteConfig } from "@/lib/config";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [projects, posts] = await Promise.all([
-    prisma.project.findMany({ where: { published: true }, select: { slug: true, updatedAt: true } }),
-    prisma.blogPost.findMany({ where: { published: true }, select: { slug: true, updatedAt: true } }),
-  ]).catch(() => [[], []] as const);
+    prisma.project.findMany({ where: { published: true }, select: { slug: true, updatedAt: true } }).catch(() => []),
+    prisma.blogPost.findMany({ where: { published: true }, select: { slug: true, updatedAt: true } }).catch(() => []),
+  ]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     // The homepage contains hero, projects, about, and contact as scroll sections —
