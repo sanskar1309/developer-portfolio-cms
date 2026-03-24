@@ -19,8 +19,10 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["400", "500", "600", "700"],
 });
 
+const siteUrl = process.env.NEXTAUTH_URL ?? "https://developer-portfolio-cms-livid.vercel.app/";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sanskarmaharwade.dev"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Sanskar Maharwade | Full Stack Developer",
     template: "%s | Sanskar Maharwade",
@@ -34,12 +36,12 @@ export const metadata: Metadata = {
     "TypeScript",
     "Web Developer India",
   ],
-  authors: [{ name: "Sanskar Maharwade", url: "https://sanskarmaharwade.dev" }],
+  authors: [{ name: "Sanskar Maharwade", url: siteUrl }],
   creator: "Sanskar Maharwade",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://sanskarmaharwade.dev",
+    url: siteUrl,
     siteName: "Sanskar Maharwade",
     title: "Sanskar Maharwade | Full Stack Developer",
     description:
