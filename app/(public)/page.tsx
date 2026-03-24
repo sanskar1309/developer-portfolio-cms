@@ -372,7 +372,7 @@ export default async function HomePage() {
           <FadeIn>
             <SectionLabel>Work</SectionLabel>
             <div className="flex items-end justify-between mb-12">
-              <SectionHeading>Selected Projects</SectionHeading>
+              <SectionHeading>Featured Projects</SectionHeading>
               <Link
                 href="/work"
                 className="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
