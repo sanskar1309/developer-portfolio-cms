@@ -117,7 +117,7 @@ export default async function HomePage() {
   const [nameLine1, ...rest] = name.split(" ");
   const nameLine2 = rest.join(" ");
 
-  const skillsByCategory = skills.reduce<Record<string, typeof skills>>((acc, skill) => {
+  const skillsByCategory = skills.reduce<Record<string, (typeof skills)[number][]>>((acc, skill) => {
     (acc[skill.category] ??= []).push(skill);
     return acc;
   }, {});
