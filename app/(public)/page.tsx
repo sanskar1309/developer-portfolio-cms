@@ -296,13 +296,13 @@ export default async function HomePage() {
                       product problem first
                     </strong>
                     . Before writing a line of code I want to understand who uses it,
-                    why it needs to exist, and what "done" actually looks like — that
+                    why it needs to exist, and what &ldquo;done&rdquo; actually looks like — that
                     clarity tends to eliminate more complexity than any refactor ever will.
                   </p>
                   <p>
-                    I'm drawn to work that has real stakes: SaaS products with actual
+                    I&apos;m drawn to work that has real stakes: SaaS products with actual
                     users, systems that need to scale, codebases that other developers
-                    will inherit. I like owning things end-to-end and I'm comfortable
+                    will inherit. I like owning things end-to-end and I&apos;m comfortable
                     moving across the stack to get something shipped properly.
                   </p>
                   <p>
@@ -505,7 +505,7 @@ export default async function HomePage() {
           <Container className="relative py-28 text-center">
             <SectionLabel>Contact</SectionLabel>
             <h2 className="font-display mt-2 text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl">
-              Let's build something.
+              Let&apos;s build something.
             </h2>
             <p className="mx-auto mt-5 max-w-md text-base text-zinc-500 dark:text-zinc-400">
               Open to interesting projects, roles, and technical conversations.

@@ -15,6 +15,7 @@ export function AdminShell({ children, email }: AdminShellProps) {
   const pathname = usePathname();
 
   // Close sidebar on route change
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setSidebarOpen(false), [pathname]);
 
   return (

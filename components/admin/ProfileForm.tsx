@@ -85,6 +85,7 @@ export function ProfileForm({ action, defaults }: ProfileFormProps) {
   // Show "Saved" when isPending flips from true → false with no error
   useEffect(() => {
     if (prevPending.current && !isPending && !error) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSaved(true);
       const t = setTimeout(() => setSaved(false), 3000);
       return () => clearTimeout(t);
@@ -124,7 +125,7 @@ export function ProfileForm({ action, defaults }: ProfileFormProps) {
         </h2>
         <ResumeUpload name="resumeUrl" defaultValue={defaults.resumeUrl ?? ""} />
         <p className="text-xs text-gray-400 dark:text-gray-500">
-          Uploaded PDF will appear as a "Download Resume" button on the public hero section.
+          Uploaded PDF will appear as a &ldquo;Download Resume&rdquo; button on the public hero section.
         </p>
       </section>
 

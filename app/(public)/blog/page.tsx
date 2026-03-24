@@ -25,7 +25,7 @@ export default async function BlogPage() {
           Blog
         </h1>
         <p className="mt-3 text-zinc-500 dark:text-zinc-400">
-          Writing about engineering, architecture, and things I'm learning.
+          Writing about engineering, architecture, and things I&apos;m learning.
         </p>
       </header>
 
