@@ -10,10 +10,9 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogPage() {
-  const posts = await prisma.blogPost.findMany({
-    where: { published: true },
-    orderBy: { publishedAt: "desc" },
-  });
+  const posts = await prisma.blogPost
+    .findMany({ where: { published: true }, orderBy: { publishedAt: "desc" } })
+    .catch(() => []);
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-16">

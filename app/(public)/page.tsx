@@ -98,7 +98,7 @@ export default async function HomePage() {
       take: 3,
       select: { id: true, title: true, slug: true, excerpt: true, tags: true, publishedAt: true, coverImageUrl: true },
     }),
-  ]);
+  ]).catch(() => [[], [], [], null, []] as const);
 
   // ── Resolved profile values (DB → siteConfig fallback) ──────────────────────
   const name        = admin?.name         ?? siteConfig.name;
