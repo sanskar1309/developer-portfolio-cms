@@ -12,11 +12,15 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  const projects = await prisma.project.findMany({
-    where: { published: true },
-    select: { slug: true },
-  });
-  return projects.map(({ slug }) => ({ slug }));
+  try {
+    const projects = await prisma.project.findMany({
+      where: { published: true },
+      select: { slug: true },
+    });
+    return projects.map(({ slug }) => ({ slug }));
+  } catch {
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
