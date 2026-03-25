@@ -74,8 +74,8 @@ function ExperienceEntry({
 export default async function HomePage() {
   const [projects, skills, experiences, admin, recentPosts] = await Promise.all([
     prisma.project.findMany({
-      where: { published: true },
-      orderBy: [{ featured: "desc" }, { order: "asc" }, { createdAt: "desc" }],
+      where: { published: true, featured: true },
+      orderBy: [{ order: "asc" }, { createdAt: "desc" }],
     }).catch(() => []),
     prisma.skill.findMany({
       orderBy: [{ category: "asc" }, { order: "asc" }],
