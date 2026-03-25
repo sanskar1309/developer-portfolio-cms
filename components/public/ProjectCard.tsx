@@ -32,7 +32,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
           </h3>
         </Link>
 
-        <p className="line-clamp-3 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+        <p className="line-clamp-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
           {project.description}
         </p>
 
@@ -54,7 +54,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+              className="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
             >
               <Github size={13} />
               Code
@@ -65,7 +65,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+              className="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
             >
               <ExternalLink size={13} />
               Live

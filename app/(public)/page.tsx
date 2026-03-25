@@ -59,13 +59,13 @@ function ExperienceEntry({
       <div className="absolute -left-[4.5px] top-2 h-2.5 w-2.5 rounded-full border-2 border-indigo-500 dark:border-indigo-400 bg-white dark:bg-zinc-950" />
       <p className="font-medium text-zinc-900 dark:text-zinc-100">
         {role}{" "}
-        <span className="font-normal text-zinc-500 dark:text-zinc-400">@ {company}</span>
+        <span className="font-normal text-zinc-600 dark:text-zinc-300">@ {company}</span>
       </p>
-      <p className="mt-0.5 text-xs text-zinc-400 dark:text-zinc-500">
+      <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
         {fmt(startDate)} – {endDate ? fmt(endDate) : "Present"}
         {location && ` · ${location}`}
       </p>
-      <p className="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">{description}</p>
+      <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{description}</p>
     </div>
   );
 }
@@ -176,7 +176,7 @@ export default async function HomePage() {
             </HeroItem>
 
             <HeroItem>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-500 dark:text-zinc-400">
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">
                 {bio ?? (
                   <>
                     I build scalable web products with{" "}
@@ -223,43 +223,43 @@ export default async function HomePage() {
               <div className="mt-8 flex flex-wrap items-center gap-5">
                 {github && (
                   <Link href={github} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
+                    className="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
                     <GithubIcon size={15} />GitHub
                   </Link>
                 )}
                 {linkedin && (
                   <Link href={linkedin} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
+                    className="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
                     <LinkedinIcon size={15} />LinkedIn
                   </Link>
                 )}
                 {twitter && (
                   <Link href={twitter} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
+                    className="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
                     <TwitterIcon size={15} />X
                   </Link>
                 )}
                 {bluesky && (
                   <Link href={bluesky} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
+                    className="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
                     <Globe size={15} />Bluesky
                   </Link>
                 )}
                 {youtube && (
                   <Link href={youtube} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
+                    className="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
                     <YoutubeIcon size={15} />YouTube
                   </Link>
                 )}
                 {devto && (
                   <Link href={devto} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
+                    className="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
                     <Globe size={15} />Dev.to
                   </Link>
                 )}
                 {website && (
                   <Link href={website} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
+                    className="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors">
                     <Globe size={15} />Website
                   </Link>
                 )}
@@ -285,11 +285,11 @@ export default async function HomePage() {
             <div className="space-y-12">
               {admin?.aboutBio ? (
                 <div
-                  className="prose prose-sm dark:prose-invert max-w-none text-zinc-500 dark:text-zinc-400 prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-strong:text-zinc-800 dark:prose-strong:text-zinc-200"
+                  className="prose prose-sm dark:prose-invert max-w-none text-zinc-600 dark:text-zinc-300 prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-strong:text-zinc-800 dark:prose-strong:text-zinc-200"
                   dangerouslySetInnerHTML={{ __html: admin.aboutBio }}
                 />
               ) : (
-                <div className="space-y-4 text-base leading-relaxed text-zinc-500 dark:text-zinc-400">
+                <div className="space-y-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-300">
                   <p>
                     I approach every project as a{" "}
                     <strong className="font-semibold text-zinc-800 dark:text-zinc-200">
@@ -350,7 +350,7 @@ export default async function HomePage() {
                       {items.map((skill) => (
                         <li
                           key={skill.id}
-                          className="inline-flex items-center gap-1.5 text-sm text-zinc-600 dark:text-zinc-400 before:h-1 before:w-1 before:shrink-0 before:rounded-full before:bg-indigo-500 before:dark:bg-indigo-400"
+                          className="inline-flex items-center gap-1.5 text-sm text-zinc-700 dark:text-zinc-300 before:h-1 before:w-1 before:shrink-0 before:rounded-full before:bg-indigo-500 before:dark:bg-indigo-400"
                         >
                           {skill.name}
                         </li>
@@ -383,7 +383,7 @@ export default async function HomePage() {
           </FadeIn>
 
           {projects.length === 0 ? (
-            <p className="text-zinc-400 dark:text-zinc-500">Projects coming soon.</p>
+            <p className="text-zinc-500 dark:text-zinc-400">Projects coming soon.</p>
           ) : (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {projects.map((project, i) => (
@@ -458,13 +458,13 @@ export default async function HomePage() {
                         {post.title}
                       </h3>
                       {post.excerpt && (
-                        <p className="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400 line-clamp-3">
+                        <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 line-clamp-3">
                           {post.excerpt}
                         </p>
                       )}
                       <div className="mt-auto pt-4 flex items-center justify-between">
                         {post.publishedAt && (
-                          <time className="text-xs text-zinc-400 dark:text-zinc-500">
+                          <time className="text-xs text-zinc-500 dark:text-zinc-400">
                             {post.publishedAt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                           </time>
                         )}
@@ -507,7 +507,7 @@ export default async function HomePage() {
             <h2 className="font-display mt-2 text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl">
               Let&apos;s build something.
             </h2>
-            <p className="mx-auto mt-5 max-w-md text-base text-zinc-500 dark:text-zinc-400">
+            <p className="mx-auto mt-5 max-w-md text-base text-zinc-600 dark:text-zinc-300">
               Open to interesting projects, roles, and technical conversations.
             </p>
 
@@ -525,28 +525,28 @@ export default async function HomePage() {
                 <Link href={github} target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-6 py-3 text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-zinc-600 transition-colors"
                 >
-                  <GithubIcon size={15} />GitHub<ExternalLink size={11} className="text-zinc-400" />
+                  <GithubIcon size={15} />GitHub<ExternalLink size={11} className="text-zinc-500 dark:text-zinc-400" />
                 </Link>
               )}
               {linkedin && (
                 <Link href={linkedin} target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-6 py-3 text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-zinc-600 transition-colors"
                 >
-                  <LinkedinIcon size={15} />LinkedIn<ExternalLink size={11} className="text-zinc-400" />
+                  <LinkedinIcon size={15} />LinkedIn<ExternalLink size={11} className="text-zinc-500 dark:text-zinc-400" />
                 </Link>
               )}
               {twitter && (
                 <Link href={twitter} target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-6 py-3 text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-zinc-600 transition-colors"
                 >
-                  <TwitterIcon size={15} />X<ExternalLink size={11} className="text-zinc-400" />
+                  <TwitterIcon size={15} />X<ExternalLink size={11} className="text-zinc-500 dark:text-zinc-400" />
                 </Link>
               )}
               {website && (
                 <Link href={website} target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-6 py-3 text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:border-indigo-300 dark:hover:border-zinc-600 transition-colors"
                 >
-                  <Globe size={15} />Website<ExternalLink size={11} className="text-zinc-400" />
+                  <Globe size={15} />Website<ExternalLink size={11} className="text-zinc-500 dark:text-zinc-400" />
                 </Link>
               )}
             </div>

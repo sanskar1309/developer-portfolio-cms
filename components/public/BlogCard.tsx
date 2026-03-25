@@ -32,7 +32,7 @@ export function BlogCard({ post }: BlogCardProps) {
           ))}
           {post.publishedAt && (
             <time
-              className="text-xs text-zinc-400 dark:text-zinc-500"
+              className="text-xs text-zinc-500 dark:text-zinc-400"
               dateTime={post.publishedAt.toISOString()}
             >
               {formatDate(post.publishedAt)}
@@ -49,7 +49,7 @@ export function BlogCard({ post }: BlogCardProps) {
           </Link>
 
           {post.excerpt && (
-            <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+            <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
               {post.excerpt}
             </p>
           )}

@@ -23,13 +23,13 @@ export default async function BlogPage() {
         <h1 className="font-display text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
           Blog
         </h1>
-        <p className="mt-3 text-zinc-500 dark:text-zinc-400">
+        <p className="mt-3 text-zinc-600 dark:text-zinc-300">
           Writing about engineering, architecture, and things I&apos;m learning.
         </p>
       </header>
 
       {posts.length === 0 ? (
-        <p className="text-zinc-400 dark:text-zinc-500">No posts published yet.</p>
+        <p className="text-zinc-500 dark:text-zinc-400">No posts published yet.</p>
       ) : (
         <div className="flex flex-col gap-4">
           {posts.map((post) => (

@@ -58,7 +58,7 @@ export function PublicNav() {
                   className={`rounded-full px-3 py-1 text-sm transition-colors ${
                     active
                       ? "font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/10"
-                      : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
+                      : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-50"
                   }`}
                 >
                   {label}
@@ -74,7 +74,7 @@ export function PublicNav() {
               onClick={() => setOpen((o) => !o)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="flex sm:hidden h-8 w-8 items-center justify-center rounded-full text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 dark:text-zinc-400 transition-colors"
+              className="flex sm:hidden h-8 w-8 items-center justify-center rounded-full text-zinc-600 hover:bg-zinc-100 dark:hover:bg-zinc-800 dark:text-zinc-300 transition-colors"
             >
               {open ? <X size={16} /> : <Menu size={16} />}
             </button>
@@ -94,7 +94,7 @@ export function PublicNav() {
                   className={`rounded-full px-3 py-2 text-sm transition-colors ${
                     active
                       ? "font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/10"
-                      : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50 hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
+                      : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-50 hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
                   }`}
                 >
                   {label}

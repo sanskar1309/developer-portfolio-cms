@@ -26,14 +26,14 @@ export default async function WorkPage() {
           <h1 className="font-display text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl">
             All Projects
           </h1>
-          <p className="mt-3 text-zinc-500 dark:text-zinc-400">
+          <p className="mt-3 text-zinc-600 dark:text-zinc-300">
             Things I&apos;ve built — from SaaS products and ERP systems to personal tools.
           </p>
         </header>
       </FadeIn>
 
       {projects.length === 0 ? (
-        <p className="text-zinc-400 dark:text-zinc-500">No projects published yet.</p>
+        <p className="text-zinc-500 dark:text-zinc-400">No projects published yet.</p>
       ) : (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, i) => (

@@ -48,7 +48,7 @@ export default async function WorkDetailPage({ params }: Props) {
       {/* Back */}
       <Link
         href="/work"
-        className="mb-8 inline-flex items-center gap-1 text-sm text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors"
+        className="mb-8 inline-flex items-center gap-1 text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors"
       >
         <ChevronLeft size={14} />
         All projects
@@ -59,7 +59,7 @@ export default async function WorkDetailPage({ params }: Props) {
         <h1 className="font-display text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
           {project.title}
         </h1>
-        <p className="mt-3 text-zinc-500 dark:text-zinc-400">{project.description}</p>
+        <p className="mt-3 text-zinc-600 dark:text-zinc-300">{project.description}</p>
 
         {/* Tech stack */}
         <div className="mt-4 flex flex-wrap gap-1.5">

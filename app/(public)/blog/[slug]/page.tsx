@@ -84,7 +84,7 @@ export default async function BlogPostPage({ params }: Props) {
       {/* Back */}
       <Link
         href="/blog"
-        className="mb-8 inline-flex items-center gap-1 text-sm text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+        className="mb-8 inline-flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
       >
         <ChevronLeft size={14} />
         All posts
@@ -94,14 +94,14 @@ export default async function BlogPostPage({ params }: Props) {
       <header className="mb-10">
         <div className="flex flex-wrap items-center gap-3 mb-4">
           {post.publishedAt && (
-            <time className="text-sm text-gray-400 dark:text-gray-500" dateTime={post.publishedAt.toISOString()}>
+            <time className="text-sm text-gray-500 dark:text-gray-400" dateTime={post.publishedAt.toISOString()}>
               {formatDate(post.publishedAt)}
             </time>
           )}
           {post.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-md bg-gray-100 dark:bg-gray-800 px-2 py-0.5 text-xs font-medium text-gray-500 dark:text-gray-400"
+              className="rounded-md bg-gray-100 dark:bg-gray-800 px-2 py-0.5 text-xs font-medium text-gray-600 dark:text-gray-300"
             >
               {tag}
             </span>
@@ -112,7 +112,7 @@ export default async function BlogPostPage({ params }: Props) {
           {post.title}
         </h1>
         {post.excerpt && (
-          <p className="mt-4 text-lg text-gray-500 dark:text-gray-400 leading-relaxed">{post.excerpt}</p>
+          <p className="mt-4 text-lg text-gray-600 dark:text-gray-300 leading-relaxed">{post.excerpt}</p>
         )}
       </header>
 
@@ -134,7 +134,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       {/* Author footer */}
       <div className="mt-16 border-t border-gray-100 dark:border-gray-800 pt-8">
-        <p className="text-sm text-gray-500 dark:text-gray-400">
+        <p className="text-sm text-gray-600 dark:text-gray-300">
           Written by{" "}
           <Link href="/#about" className="font-medium text-gray-900 dark:text-gray-100 hover:underline">
             {siteConfig.name}

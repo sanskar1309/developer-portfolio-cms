@@ -15,7 +15,7 @@ export function PublicFooter() {
             className="rounded-sm object-contain opacity-60 group-hover:opacity-100 transition-opacity dark:invert"
           />
         </Link>
-        <p className="text-sm text-zinc-400 dark:text-zinc-500">
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">
           © {new Date().getFullYear()} {siteConfig.name}
         </p>
       </div>
