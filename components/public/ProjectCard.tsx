@@ -38,7 +38,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
 
         {/* Tech stack tags */}
         <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
-          {project.techStack.map((tech) => (
+          {project.techStack.slice(0, 4).map((tech) => (
             <span
               key={tech}
               className="inline-block rounded-md border border-indigo-500/15 bg-indigo-500/8 px-2 py-0.5 text-xs font-medium text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-300"
@@ -46,6 +46,11 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
               {tech}
             </span>
           ))}
+          {project.techStack.length > 4 && (
+            <span className="inline-block rounded-md border border-zinc-300/40 bg-zinc-100/60 dark:bg-zinc-700/40 dark:border-zinc-600/40 px-2 py-0.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              +{project.techStack.length - 4}
+            </span>
+          )}
         </div>
 
         <div className="flex items-center gap-3 border-t border-black/5 dark:border-white/10 pt-3">
