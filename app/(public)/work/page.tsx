@@ -27,7 +27,7 @@ export default async function WorkPage() {
             All Projects
           </h1>
           <p className="mt-3 text-zinc-600 dark:text-zinc-300">
-            Things I&apos;ve built - 
+            Things I&apos;ve built
           </p>
         </header>
       </FadeIn>
