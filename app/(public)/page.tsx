@@ -78,7 +78,7 @@ export default async function HomePage() {
       orderBy: [{ order: "asc" }, { createdAt: "desc" }],
     }).catch(() => []),
     prisma.skill.findMany({
-      orderBy: [{ category: "asc" }, { order: "asc" }],
+      orderBy: [{ order: "asc" }],
     }).catch(() => []),
     prisma.experience.findMany({
       orderBy: [{ order: "asc" }, { startDate: "desc" }],
@@ -117,10 +117,18 @@ export default async function HomePage() {
   const [nameLine1, ...rest] = name.split(" ");
   const nameLine2 = rest.join(" ");
 
+  const CATEGORY_ORDER = ["Frontend", "UI & Styling", "State Management", "Backend", "Database", "Tools & Architecture", "AI Tools", "DevOps", "Other"];
+
   const skillsByCategory = skills.reduce<Record<string, (typeof skills)[number][]>>((acc, skill) => {
     (acc[skill.category] ??= []).push(skill);
     return acc;
   }, {});
+
+  const usedCategories = Object.keys(skillsByCategory);
+  const sortedSkillCategories = [
+    ...CATEGORY_ORDER.filter((c) => usedCategories.includes(c)),
+    ...usedCategories.filter((c) => !CATEGORY_ORDER.includes(c)),
+  ];
 
   return (
     <div>
@@ -341,7 +349,7 @@ export default async function HomePage() {
             {/* Right — skills */}
             {skills.length > 0 && (
               <div className="space-y-8">
-                {Object.entries(skillsByCategory).map(([category, items]) => (
+                {sortedSkillCategories.map((category) => { const items = skillsByCategory[category]; return (
                   <div key={category}>
                     <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-indigo-500 dark:text-indigo-400">
                       {category}
@@ -357,7 +365,7 @@ export default async function HomePage() {
                       ))}
                     </ul>
                   </div>
-                ))}
+                ); })}
               </div>
             )}
           </div>

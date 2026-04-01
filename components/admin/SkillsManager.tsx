@@ -1,11 +1,11 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { Plus, Trash2, Loader2 } from "lucide-react";
-import { createSkill, deleteSkill } from "@/actions/skills";
+import { Plus, Trash2, Loader2, Pencil } from "lucide-react";
+import { createSkill, deleteSkill, updateSkill } from "@/actions/skills";
 import type { Skill } from "@/app/generated/prisma/client";
 
-const DEFAULT_CATEGORIES = ["Frontend", "Backend", "UI & Styling", "State Management", "Tools & Architecture", "AI Tools", "DevOps", "Other"];
+const DEFAULT_CATEGORIES = ["Frontend", "UI & Styling", "State Management", "Backend", "Database", "Tools & Architecture", "AI Tools", "DevOps", "Other"];
 
 interface SkillsManagerProps {
   skills: Skill[];
@@ -92,9 +92,59 @@ function AddSkillForm({ existingCategories }: { existingCategories: string[] }) 
   );
 }
 
-function SkillRow({ skill }: { skill: Skill }) {
+function SkillRow({ skill, existingCategories }: { skill: Skill; existingCategories: string[] }) {
+  const [editing, setEditing] = useState(false);
+  const boundUpdate = updateSkill.bind(null, skill.id);
+  const [error, editAction, isPending] = useActionState(boundUpdate, null);
+
+  const categories = [
+    ...existingCategories,
+    ...DEFAULT_CATEGORIES.filter((c) => !existingCategories.includes(c)),
+  ];
+
   async function handleDelete() {
     await deleteSkill(skill.id);
+  }
+
+  if (editing) {
+    return (
+      <tr>
+        <td colSpan={5} className="px-5 py-4">
+          <form
+            action={async (fd) => {
+              await editAction(fd);
+              setEditing(false);
+            }}
+            className="space-y-3"
+          >
+            {error && <p className="text-sm text-red-500 dark:text-red-400">{error}</p>}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <input name="name" required defaultValue={skill.name} placeholder="Skill name" className="input-field" />
+              <select name="category" defaultValue={skill.category} className="input-field">
+                {categories.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
+              <select name="level" defaultValue={skill.level} className="input-field">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <option key={n} value={n}>Level {n}/5</option>
+                ))}
+              </select>
+              <input name="order" type="number" min={0} defaultValue={skill.order} placeholder="Order" className="input-field" />
+            </div>
+            <div className="flex gap-2">
+              <button type="submit" disabled={isPending} className="btn-primary flex items-center gap-1.5">
+                {isPending && <Loader2 size={12} className="animate-spin" />}
+                Update
+              </button>
+              <button type="button" onClick={() => setEditing(false)} className="btn-ghost">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </td>
+      </tr>
+    );
   }
 
   return (
@@ -112,21 +162,35 @@ function SkillRow({ skill }: { skill: Skill }) {
           <span className="ml-2 text-xs text-gray-400 dark:text-gray-500">{skill.level}/5</span>
         </div>
       </td>
+      <td className="px-5 py-3 text-gray-400 dark:text-gray-500 text-sm">{skill.order}</td>
       <td className="px-5 py-3 text-right">
-        <form action={handleDelete}>
-          <button type="submit" className="btn-danger text-xs px-2.5 py-1.5 flex items-center gap-1">
-            <Trash2 size={12} />
-            Delete
+        <div className="flex items-center justify-end gap-2">
+          <button
+            type="button"
+            onClick={() => setEditing(true)}
+            className="btn-ghost text-xs px-2.5 py-1.5 flex items-center gap-1"
+          >
+            <Pencil size={12} />
+            Edit
           </button>
-        </form>
+          <form action={handleDelete}>
+            <button type="submit" className="btn-danger text-xs px-2.5 py-1.5 flex items-center gap-1">
+              <Trash2 size={12} />
+              Delete
+            </button>
+          </form>
+        </div>
       </td>
     </tr>
   );
 }
 
 export function SkillsManager({ skills }: SkillsManagerProps) {
-  // Derive categories from actual data, preserving DB order
-  const existingCategories = [...new Set(skills.map((s) => s.category))];
+  const usedCategories = [...new Set(skills.map((s) => s.category))];
+  const existingCategories = [
+    ...DEFAULT_CATEGORIES.filter((c) => usedCategories.includes(c)),
+    ...usedCategories.filter((c) => !DEFAULT_CATEGORIES.includes(c)),
+  ];
 
   const grouped = existingCategories.reduce<Record<string, Skill[]>>((acc, cat) => {
     acc[cat] = skills.filter((s) => s.category === cat);
@@ -154,7 +218,7 @@ export function SkillsManager({ skills }: SkillsManagerProps) {
               <table className="w-full text-sm">
                 <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
                   {items.map((skill) => (
-                    <SkillRow key={skill.id} skill={skill} />
+                    <SkillRow key={skill.id} skill={skill} existingCategories={existingCategories} />
                   ))}
                 </tbody>
               </table>

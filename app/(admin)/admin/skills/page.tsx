@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default async function AdminSkillsPage() {
   const skills = await prisma.skill.findMany({
-    orderBy: [{ category: "asc" }, { order: "asc" }],
+    orderBy: [{ order: "asc" }],
   });
 
   return (
