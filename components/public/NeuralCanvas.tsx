@@ -10,8 +10,9 @@ interface Node {
   radius: number;
 }
 
-const NODE_COUNT = 55;
-const MAX_DIST = 160;
+const NODE_COUNT = 30;
+const MAX_DIST = 150;
+const MAX_DIST_SQ = MAX_DIST * MAX_DIST;
 const SPEED = 0.4;
 
 function createNode(w: number, h: number): Node {
@@ -36,6 +37,7 @@ export function NeuralCanvas() {
 
     let animId: number;
     let nodes: Node[] = [];
+    let visible = true;
 
     function resize() {
       if (!canvas) return;
@@ -52,6 +54,10 @@ export function NeuralCanvas() {
 
     function draw() {
       if (!canvas || !ctx) return;
+      if (!visible) {
+        animId = requestAnimationFrame(draw);
+        return;
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       const dark = isDark();
@@ -66,14 +72,14 @@ export function NeuralCanvas() {
         if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
       }
 
-      // Draw edges
+      // Draw edges (use squared distance to avoid Math.sqrt per pair)
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const dx = nodes[i].x - nodes[j].x;
           const dy = nodes[i].y - nodes[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < MAX_DIST) {
-            const alpha = (1 - dist / MAX_DIST) * (dark ? 0.45 : 0.3);
+          const distSq = dx * dx + dy * dy;
+          if (distSq < MAX_DIST_SQ) {
+            const alpha = (1 - Math.sqrt(distSq) / MAX_DIST) * (dark ? 0.45 : 0.3);
             ctx.strokeStyle = `rgba(${lineColor},${alpha})`;
             ctx.lineWidth = 1.2;
             ctx.beginPath();
@@ -101,9 +107,16 @@ export function NeuralCanvas() {
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
 
+    const io = new IntersectionObserver(
+      ([entry]) => { visible = entry.isIntersecting; },
+      { threshold: 0 }
+    );
+    io.observe(canvas);
+
     return () => {
       cancelAnimationFrame(animId);
       ro.disconnect();
+      io.disconnect();
     };
   }, []);
 

@@ -8,7 +8,7 @@ export function PageLoader() {
   const [show, setShow] = useState(true);
 
   useEffect(() => {
-    const t = setTimeout(() => setShow(false), 1200);
+    const t = setTimeout(() => setShow(false), 600);
     return () => clearTimeout(t);
   }, []);
 
@@ -18,7 +18,7 @@ export function PageLoader() {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
+          transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
           className="fixed inset-0 z-[200] flex flex-col items-center justify-center gap-10 bg-zinc-50 dark:bg-zinc-950"
         >
           {/* Spinning arc + monogram */}
@@ -72,7 +72,7 @@ export function PageLoader() {
               className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500"
               initial={{ scaleX: 0, originX: 0 }}
               animate={{ scaleX: 1 }}
-              transition={{ duration: 1.8, ease: [0.4, 0, 0.2, 1] }}
+              transition={{ duration: 0.9, ease: [0.4, 0, 0.2, 1] }}
             />
           </div>
         </motion.div>

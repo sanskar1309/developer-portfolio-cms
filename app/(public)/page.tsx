@@ -12,7 +12,7 @@ import { FadeIn } from "@/components/public/FadeIn";
 import { HeroContent, HeroItem } from "@/components/public/HeroContent";
 import { NeuralCanvasClient } from "@/components/public/NeuralCanvasClient";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Sanskar Maharwade | Full Stack Developer",
@@ -153,6 +153,7 @@ export default async function HomePage() {
                   src={admin.profileImageUrl}
                   alt="Profile picture"
                   fill
+                  sizes="(max-width: 640px) 176px, (max-width: 1024px) 224px, 320px"
                   className="object-cover"
                   priority
                 />
@@ -168,7 +169,7 @@ export default async function HomePage() {
             </HeroItem>
 
             <HeroItem>
-              <h1 className="font-display mt-5 text-4xl font-bold tracking-tight sm:text-6xl lg:text-8xl">
+              <h1 className="font-display mt-5 text-5xl font-bold tracking-tight sm:text-6xl lg:text-8xl">
                 <span className="bg-gradient-to-br from-zinc-950 via-zinc-700 to-zinc-500 dark:from-white dark:via-zinc-200 dark:to-zinc-400 bg-clip-text text-transparent">
                   {nameLine1}
                 </span>
@@ -445,6 +446,7 @@ export default async function HomePage() {
                           src={post.coverImageUrl}
                           alt={post.title}
                           fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           className="object-cover transition-transform duration-300 group-hover:scale-105"
                         />
                       </div>

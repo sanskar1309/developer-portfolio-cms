@@ -15,8 +15,8 @@ const container = {
 const easing = [0.21, 0.47, 0.32, 0.98] as [number, number, number, number];
 
 const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: easing } },
+  hidden: { y: 20 },
+  show: { y: 0, transition: { duration: 0.5, ease: easing } },
 };
 
 interface HeroContentProps {

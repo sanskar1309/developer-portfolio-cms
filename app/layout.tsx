@@ -68,6 +68,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+      <head>
+        {process.env.SUPABASE_URL && (
+          <link rel="preconnect" href={process.env.SUPABASE_URL} />
+        )}
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} antialiased`}>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
