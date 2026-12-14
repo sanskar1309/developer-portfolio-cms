@@ -11,11 +11,29 @@ jobs:
     name: Type Check, Lint & Build
     runs-on: ubuntu-latest
 
+    # Throwaway Postgres for the build: pages are prerendered at build time and their
+    # queries must succeed (errors are not swallowed, so ISR never caches an empty page).
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: portfolio_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
     env:
-      # Real secrets used when available; dummy fallbacks keep the build from
-      # throwing at module-import time when secrets are not configured.
-      DATABASE_URL: ${{ secrets.DATABASE_URL || 'postgresql://dummy:dummy@localhost:5432/dummy' }}
-      DIRECT_URL: ${{ secrets.DIRECT_URL || 'postgresql://dummy:dummy@localhost:5432/dummy' }}
+      # Always the CI container — never secrets. `prisma db push` runs against this
+      # URL, so it must never be able to resolve to the production database.
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/portfolio_ci
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/portfolio_ci
+      # Dummy fallbacks keep module-import-time checks happy when secrets are absent.
       SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://dummy.supabase.co' }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY || 'dummy-service-role-key' }}
       AUTH_SECRET: ${{ secrets.AUTH_SECRET || 'dummy-auth-secret-for-ci-build-only' }}
@@ -33,6 +51,10 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Create database schema
+        # db push (not migrate deploy): prisma/migrations lags behind schema.prisma.
+        run: npx prisma db push
 
       - name: Type check
         run: npx tsc --noEmit
