@@ -73,7 +73,7 @@ function ExperienceEntry({
         return items.length > 1 ? (
           <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
             {items.map((item, i) => (
-              <li key={i} className="relative pl-4 before:absolute before:left-0 before:text-indigo-500 before:content-['\\2022'] dark:before:text-indigo-400">
+              <li key={i} className="relative pl-4 before:absolute before:left-0 before:text-indigo-500 before:content-['•'] dark:before:text-indigo-400">
                 {item}
               </li>
             ))}
