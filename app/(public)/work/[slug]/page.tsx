@@ -7,6 +7,8 @@ import { prisma } from "@/lib/prisma";
 import { siteConfig } from "@/lib/config";
 import { MarkdownContent } from "@/components/public/MarkdownContent";
 
+export const revalidate = 3600; // admin saves revalidate instantly; this catches direct DB edits
+
 interface Props {
   params: Promise<{ slug: string }>;
 }

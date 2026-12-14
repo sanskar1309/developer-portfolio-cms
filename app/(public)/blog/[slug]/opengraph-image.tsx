@@ -1,9 +1,12 @@
 import { ImageResponse } from "next/og";
+import { siteConfig } from "@/lib/config";
 import { prisma } from "@/lib/prisma";
 
 export const runtime = "nodejs";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+const siteHost = new URL(siteConfig.url).host;
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -85,7 +88,7 @@ export default async function OgImage({ params }: Props) {
           }}
         >
           <p style={{ fontSize: 16, color: "#6b7280" }}>Sanskar Maharwade</p>
-          <p style={{ fontSize: 16, color: "#4b5563" }}>sanskarmaharwade.dev/blog</p>
+          <p style={{ fontSize: 16, color: "#4b5563" }}>{siteHost}/blog</p>
         </div>
       </div>
     ),

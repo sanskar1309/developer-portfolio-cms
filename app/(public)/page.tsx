@@ -88,17 +88,19 @@ function ExperienceEntry({
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default async function HomePage() {
+  // No .catch() on these queries: if the DB fails during a background revalidation,
+  // Next.js keeps serving the last good page instead of caching an empty one.
   const [projects, skills, experiences, admin, recentPosts] = await Promise.all([
     prisma.project.findMany({
       where: { published: true, featured: true },
       orderBy: [{ order: "asc" }, { createdAt: "desc" }],
-    }).catch(() => []),
+    }),
     prisma.skill.findMany({
       orderBy: [{ order: "asc" }],
-    }).catch(() => []),
+    }),
     prisma.experience.findMany({
       orderBy: [{ order: "asc" }, { startDate: "desc" }],
-    }).catch(() => []),
+    }),
     prisma.admin.findFirst({
       select: {
         profileImageUrl: true,
@@ -107,13 +109,13 @@ export default async function HomePage() {
         website: true, youtube: true, devto: true, bluesky: true,
         resumeUrl: true, aboutBio: true,
       },
-    }).catch(() => null),
+    }),
     prisma.blogPost.findMany({
       where: { published: true },
       orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
       take: 3,
       select: { id: true, title: true, slug: true, excerpt: true, tags: true, publishedAt: true, coverImageUrl: true },
-    }).catch(() => []),
+    }),
   ]);
 
   // ── Resolved profile values (DB → siteConfig fallback) ──────────────────────

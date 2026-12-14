@@ -14,10 +14,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// No `weight` list: Space Grotesk is a variable font (300–700), so this loads one
+// variable file per subset. Listing fixed weights made Google Fonts intermittently
+// return `/l/font?kit=…&skey=…` URLs, which Turbopack can't parse ("next/font/google
+// queries have exactly one entry") — that was failing Vercel builds at random.
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url;

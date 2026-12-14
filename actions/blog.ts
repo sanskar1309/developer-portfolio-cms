@@ -109,14 +109,17 @@ export async function updateBlogPost(
   revalidatePath("/admin/blog");
   revalidatePath("/blog");
   revalidatePath(`/blog/${slug}`);
+  // A title change renames the slug — drop the cached page at the old URL too.
+  if (existing && existing.slug !== slug) revalidatePath(`/blog/${existing.slug}`);
   revalidatePath("/");
   redirect("/admin/blog");
 }
 
 export async function deleteBlogPost(id: string) {
   await requireAuth();
-  await prisma.blogPost.delete({ where: { id } });
+  const { slug } = await prisma.blogPost.delete({ where: { id }, select: { slug: true } });
   revalidatePath("/admin/blog");
   revalidatePath("/blog");
+  revalidatePath(`/blog/${slug}`);
   revalidatePath("/");
 }

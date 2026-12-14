@@ -12,11 +12,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // The homepage contains hero, projects, about, and contact as scroll sections —
     // only the root URL needs to appear in the sitemap.
     { url: siteConfig.url, lastModified: new Date(), priority: 1 },
+    { url: `${siteConfig.url}/work`, lastModified: new Date(), priority: 0.9 },
     { url: `${siteConfig.url}/blog`, lastModified: new Date(), priority: 0.9 },
   ];
 
   const projectRoutes: MetadataRoute.Sitemap = projects.map(({ slug, updatedAt }) => ({
-    url: `${siteConfig.url}/projects/${slug}`,
+    url: `${siteConfig.url}/work/${slug}`,
     lastModified: updatedAt,
     priority: 0.8,
   }));

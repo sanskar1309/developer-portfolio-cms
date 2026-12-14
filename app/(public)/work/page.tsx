@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { ProjectCard } from "@/components/public/ProjectCard";
 import { FadeIn } from "@/components/public/FadeIn";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600; // admin saves revalidate instantly; this catches direct DB edits
 
 export const metadata: Metadata = {
   title: "Work",

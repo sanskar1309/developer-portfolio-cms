@@ -1,9 +1,12 @@
 import { ImageResponse } from "next/og";
+import { siteConfig } from "@/lib/config";
 
 export const runtime = "edge";
 export const alt = "Sanskar Maharwade | Frontend Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+const siteHost = new URL(siteConfig.url).host;
 
 export default function OgImage() {
   return new ImageResponse(
@@ -38,11 +41,13 @@ export default function OgImage() {
             color: "#f9fafb",
             lineHeight: 1.1,
             margin: 0,
+            display: "flex",
+            flexDirection: "column",
           }}
         >
-          Sanskar
-          <br />
-          Maharwade
+          {/* Satori ignores <br />, so stack the two lines as separate blocks. */}
+          <span>Sanskar</span>
+          <span>Maharwade</span>
         </h1>
         <p
           style={{
@@ -63,7 +68,7 @@ export default function OgImage() {
             color: "#4b5563",
           }}
         >
-          sanskarmaharwade.dev
+          {siteHost}
         </p>
       </div>
     ),

@@ -97,6 +97,8 @@ export async function updateProject(
   const { techStack, ...rest } = parsed.data;
   const slug = slugify(rest.title, { lower: true, strict: true });
 
+  const previous = await prisma.project.findUnique({ where: { id }, select: { slug: true } });
+
   await prisma.project.update({
     where: { id },
     data: { ...rest, slug, techStack: parseTechStack(techStack) },
@@ -105,14 +107,17 @@ export async function updateProject(
   revalidatePath("/admin/projects");
   revalidatePath("/work");
   revalidatePath(`/work/${slug}`);
+  // A title change renames the slug — drop the cached page at the old URL too.
+  if (previous && previous.slug !== slug) revalidatePath(`/work/${previous.slug}`);
   revalidatePath("/");
   redirect("/admin/projects");
 }
 
 export async function deleteProject(id: string) {
   await requireAuth();
-  await prisma.project.delete({ where: { id } });
+  const { slug } = await prisma.project.delete({ where: { id }, select: { slug: true } });
   revalidatePath("/admin/projects");
   revalidatePath("/work");
+  revalidatePath(`/work/${slug}`);
   revalidatePath("/");
 }
