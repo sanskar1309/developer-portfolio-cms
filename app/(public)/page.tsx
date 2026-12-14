@@ -65,7 +65,23 @@ function ExperienceEntry({
         {fmt(startDate)} – {endDate ? fmt(endDate) : "Present"}
         {location && ` · ${location}`}
       </p>
-      <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{description}</p>
+      {(() => {
+        const items = description
+          .split("\n")
+          .map((l) => l.replace(/^\s*[•\-*]\s*/, "").trim())
+          .filter(Boolean);
+        return items.length > 1 ? (
+          <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+            {items.map((item, i) => (
+              <li key={i} className="relative pl-4 before:absolute before:left-0 before:text-indigo-500 before:content-['\\2022'] dark:before:text-indigo-400">
+                {item}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{items[0] ?? description}</p>
+        );
+      })()}
     </div>
   );
 }
