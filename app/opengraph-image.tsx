@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Sanskar Maharwade | Full Stack Developer";
+export const alt = "Sanskar Maharwade | Frontend Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -29,7 +29,7 @@ export default function OgImage() {
             marginBottom: 24,
           }}
         >
-          Full Stack Developer
+          Frontend Engineer
         </p>
         <h1
           style={{

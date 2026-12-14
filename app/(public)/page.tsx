@@ -15,7 +15,7 @@ import { NeuralCanvasClient } from "@/components/public/NeuralCanvasClient";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Sanskar Maharwade | Full Stack Developer",
+  title: { absolute: siteConfig.title },
   description: siteConfig.description,
 };
 

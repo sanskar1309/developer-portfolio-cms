@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { siteConfig } from "@/lib/config";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,20 +20,22 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["400", "500", "600", "700"],
 });
 
-const siteUrl = process.env.NEXTAUTH_URL ?? "https://developer-portfolio-cms-livid.vercel.app/";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Sanskar Maharwade | Full Stack Developer",
+    default: "Sanskar Maharwade | Frontend Engineer",
     template: "%s | Sanskar Maharwade",
   },
   description:
-    "Sanskar Maharwade — Full Stack Developer building scalable web products with Next.js, TypeScript, and modern engineering practices.",
+    "Frontend engineer with 3 years building production SaaS and compliance platforms in React, Next.js, Vue and TypeScript.",
   keywords: [
     "Sanskar Maharwade",
-    "Full Stack Developer",
+    "Frontend Engineer",
+    "React Developer",
     "Next.js Developer",
+    "Vue Developer",
     "TypeScript",
     "Web Developer India",
   ],
@@ -43,17 +46,18 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "Sanskar Maharwade",
-    title: "Sanskar Maharwade | Full Stack Developer",
+    title: "Sanskar Maharwade | Frontend Engineer",
     description:
-      "Full Stack Developer building scalable web products with Next.js, TypeScript, and modern engineering practices.",
+      "Frontend engineer with 3 years building production SaaS and compliance platforms in React, Next.js, Vue and TypeScript.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sanskar Maharwade | Full Stack Developer",
+    title: "Sanskar Maharwade | Frontend Engineer",
     description:
-      "Full Stack Developer building scalable web products with Next.js, TypeScript, and modern engineering practices.",
+      "Frontend engineer with 3 years building production SaaS and compliance platforms in React, Next.js, Vue and TypeScript.",
     creator: "@sanskarmaharwade",
   },
+  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,

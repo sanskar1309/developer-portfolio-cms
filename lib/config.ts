@@ -1,11 +1,11 @@
 export const siteConfig = {
   name: "Sanskar Maharwade",
-  title: "Sanskar Maharwade | Full Stack Developer",
+  title: "Sanskar Maharwade | Frontend Engineer",
   description:
-    "Full Stack Developer building scalable web products with Next.js, TypeScript, and modern engineering practices.",
-  url: "https://sanskarmaharwade.dev",
-  github: "https://github.com/sanskarmaharwade",
+    "Frontend engineer with 3 years building production SaaS and compliance platforms in React, Next.js, Vue and TypeScript.",
+  url: "https://sanskarmaharwade.vercel.app",
+  github: "https://github.com/sanskar1309",
   linkedin: "https://linkedin.com/in/sanskarmaharwade",
   twitter: "@sanskarmaharwade",
-  email: "hello@sanskarmaharwade.dev",
+  email: "rmaharwade@gmail.com",
 } as const;
