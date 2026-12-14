@@ -102,7 +102,7 @@ export default async function HomePage() {
 
   // ── Resolved profile values (DB → siteConfig fallback) ──────────────────────
   const name        = admin?.name         ?? siteConfig.name;
-  const headline    = admin?.headline     ?? "Full Stack Developer";
+  const headline    = admin?.headline     ?? "Frontend Engineer";
   const bio         = admin?.bio          ?? null;
   const email       = admin?.contactEmail ?? siteConfig.email;
   const github      = admin?.github       ?? siteConfig.github;
